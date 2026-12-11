@@ -660,7 +660,6 @@
   /* ========================================================= CALCULATOR */
   const calc = $('[data-calc]');
   if (calc) {
-    const plans = JSON.parse(calc.dataset.plans || '[]');
     const form = $('[data-calc-form]', calc);
     form.addEventListener('submit', (e) => e.preventDefault());
     let currency = 'INR';
@@ -686,15 +685,6 @@
       $('[data-seg="rto"]', calc).style.width = rp + '%';
       $('[data-seg="ok"]', calc).style.width = ok + '%';
       out('fakepct', fp + '%'); out('rtopct', rp + '%'); out('okpct', Math.round(ok) + '%');
-      const plan = plans.find((p) => p.limit === null || orders <= p.limit);
-      const planEl = $('[data-out="plan"]', calc);
-      planEl.innerHTML = '';
-      if (plan) {
-        planEl.append(`At ${Math.round(orders).toLocaleString('en-IN')} COD orders a month, the `);
-        const b = document.createElement('b'); b.textContent = plan.name; planEl.append(b);
-        planEl.append(plan.limit === null ? ' plan (no order limit) covers you. ' : ` plan (up to ${plan.limit.toLocaleString('en-IN')} a month) covers you. `);
-        const a = document.createElement('a'); a.href = '/pricing'; a.textContent = 'See plans'; planEl.append(a);
-      }
     };
     ['orders', 'aov', 'fake', 'rto'].forEach((k) => {
       rng(k).addEventListener('input', () => { num(k).value = rng(k).value; compute(); });

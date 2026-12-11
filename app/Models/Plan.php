@@ -6,9 +6,7 @@ namespace App\Models;
 use App\Core\DB;
 
 /**
- * Pricing plans, edited in Admin > Pricing. Seeded from the BRIX COD app's
- * plan config (app/config/plans.js): every plan has every COD feature and
- * plans differ by COD orders a month.
+ * Pricing plans displayed by the marketing site.
  */
 final class Plan
 {
@@ -20,18 +18,14 @@ final class Plan
             return self::$cache;
         }
         $rows = DB::all('SELECT * FROM pricing_plans' . ($activeOnly ? ' WHERE is_active = 1' : '') . ' ORDER BY sort_order, monthly_price');
-        $prev = 0;
         foreach ($rows as &$p) {
             $p['monthly_price'] = (float) $p['monthly_price'];
             $p['annual_price'] = $p['annual_price'] === null ? null : (float) $p['annual_price'];
+            $p['transaction_fee_percent'] = (float) $p['transaction_fee_percent'];
             $p['order_limit'] = $p['order_limit'] === null ? null : (int) $p['order_limit'];
-            $p['order_from'] = $prev + 1;
             $p['is_free'] = $p['monthly_price'] <= 0;
             $p['annual_saving'] = ($p['annual_price'] !== null && !$p['is_free'])
                 ? max(0, $p['monthly_price'] * 12 - $p['annual_price']) : 0;
-            if ($p['order_limit'] !== null) {
-                $prev = $p['order_limit'];
-            }
         }
         unset($p);
         if ($activeOnly) {
@@ -49,17 +43,6 @@ final class Plan
             }
         }
         return false;
-    }
-
-    /** Smallest active plan that covers $orders COD orders a month. */
-    public static function forOrders(int $orders): ?array
-    {
-        foreach (self::all() as $p) {
-            if ($p['order_limit'] === null || $orders <= $p['order_limit']) {
-                return $p;
-            }
-        }
-        return null;
     }
 
     public static function find(int $id): ?array

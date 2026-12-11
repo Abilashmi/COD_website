@@ -509,14 +509,7 @@ input.brix-ui-input:focus { outline: none; border-color: var(--brix-violet); box
 @keyframes brix-slide-in { from { opacity: 0; transform: translateY(-6px); } }
 
 /* -------------------------------------------------------------- pricing */
-.brix-pricing__controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: end; margin-bottom: 28px; }
-.brix-finder { padding: 22px 24px; border-radius: var(--brix-r-l); background: #fff; border: 1px solid var(--brix-line); box-shadow: var(--brix-sh-s); }
-.brix-finder__top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
-.brix-finder__top label { font-weight: 600; }
-.brix-finder__value b { font-family: var(--brix-font-head); font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em; color: var(--brix-violet); }
-.brix-finder__value span { color: var(--brix-soft); font-size: .9rem; }
-.brix-finder__fit { margin-top: 8px; font-size: .92rem; color: var(--brix-muted); }
-.brix-finder__fit b { color: var(--brix-ink); }
+.brix-pricing__controls { display: flex; justify-content: flex-end; align-items: end; margin-bottom: 28px; }
 .brix-billing { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 16px; background: var(--brix-dark); }
 .brix-billing button { position: relative; z-index: 1; height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: transparent; color: rgba(255, 255, 255, .7); font-weight: 600; font-size: .92rem; white-space: nowrap; transition: color .3s; }
 .brix-billing button[aria-checked="true"] { color: var(--brix-dark); }
@@ -525,7 +518,7 @@ input.brix-ui-input:focus { outline: none; border-color: var(--brix-violet); box
 .brix-billing__thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 12px; background: #fff; transition: transform .45s var(--brix-ease); }
 [data-billing="annual"] .brix-billing__thumb { transform: translateX(100%); }
 
-.brix-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.brix-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .brix-plans-incl { display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: var(--brix-r-l); background: linear-gradient(150deg, var(--brix-dark), #3B0F8C); color: #fff; }
 .brix-plans-incl h3 { font-family: var(--brix-font-head); font-size: 1.1rem; letter-spacing: -.02em; }
 .brix-plans-incl ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; flex: 1; align-content: start; }
@@ -539,10 +532,6 @@ input.brix-ui-input:focus { outline: none; border-color: var(--brix-violet); box
   transition: transform .5s var(--brix-ease), box-shadow .5s var(--brix-ease), border-color .3s;
 }
 .brix-plan:hover { transform: translateY(-4px); box-shadow: var(--brix-sh); }
-.brix-plan.is-fit { border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, var(--brix-violet), #E879F9, var(--brix-violet-2)) border-box; border: 2px solid transparent; box-shadow: 0 30px 60px -28px rgba(124, 58, 237, .6); transform: translateY(-6px); }
-.brix-plan__fit { position: absolute; top: -12px; left: 18px; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 99px; background: var(--brix-violet); color: #fff; font-size: .72rem; font-weight: 700; opacity: 0; transform: translateY(6px) scale(.9); transition: opacity .3s, transform .4s var(--brix-ease-spring); }
-.brix-plan__fit .brix-icon { width: 13px; height: 13px; }
-.brix-plan.is-fit .brix-plan__fit { opacity: 1; transform: none; }
 .brix-plan__name { font-family: var(--brix-font-head); font-size: 1.15rem; font-weight: 700; letter-spacing: -.02em; }
 .brix-plan__tag { font-size: .84rem; color: var(--brix-soft); margin-top: 2px; }
 .brix-plan__price { display: flex; align-items: baseline; gap: 6px; min-height: 48px; }
@@ -554,6 +543,8 @@ input.brix-ui-input:focus { outline: none; border-color: var(--brix-violet); box
 .brix-plan__sub { font-size: .84rem; color: var(--brix-muted); min-height: 1.3em; margin-top: -6px; }
 .brix-plan__orders { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--brix-wash); font-weight: 600; font-size: .86rem; line-height: 1.35; }
 .brix-plan__orders .brix-icon { color: var(--brix-violet); width: 17px; height: 17px; margin-top: 1px; }
+.brix-plan__fee { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--brix-lilac); font-size: .86rem; }
+.brix-plan__fee strong { color: var(--brix-violet-ink); font-size: 1.1rem; }
 .brix-plan__list { display: grid; gap: 6px; flex: 1; }
 .brix-plan__list li { display: flex; align-items: center; gap: 8px; font-size: .86rem; color: var(--brix-muted); }
 .brix-plan__list .brix-icon { color: var(--brix-green); width: 16px; height: 16px; stroke-width: 2.4; }
@@ -735,8 +726,7 @@ input.brix-ui-input:focus { outline: none; border-color: var(--brix-violet); box
 @media (max-width: 900px) {
   .brix-section-head--split { grid-template-columns: 1fr; }
   .brix-footer__top { grid-template-columns: 1fr; }
-  .brix-pricing__controls { grid-template-columns: 1fr; }
-  .brix-billing { justify-self: start; }
+  .brix-pricing__controls { justify-content: flex-start; }
 }
 @media (max-width: 640px) {
   :root { --brix-header-h: 64px; }

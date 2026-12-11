@@ -1,6 +1,4 @@
 <?php
-/** @var array $plans */
-$planData = array_map(static fn ($p) => ['name' => $p['name'], 'limit' => $p['order_limit']], $plans);
 $fields = [
     ['orders', 'Monthly COD orders', 50, 20000, 50, 1000, ''],
     ['aov', 'Average order value', 100, 10000, 50, 1200, 'money'],
@@ -18,7 +16,7 @@ $fields = [
       <p class="brix-lead" data-reveal>Enter your own numbers. Results update as you type. They are illustrative estimates from your inputs, not a promise of savings and not BRIX COD performance data.</p>
     </div>
 
-    <div class="brix-calc" data-calc data-plans="<?= e(json_encode($planData)) ?>" data-reveal>
+    <div class="brix-calc" data-calc data-reveal>
       <form class="brix-calc__inputs" novalidate data-calc-form>
         <div class="brix-calc__top">
           <p class="brix-calc__h">Your store</p>
@@ -57,7 +55,7 @@ $fields = [
           <li><i class="brix-calc__dot brix-calc__dot--rto"></i>RTO <b data-out="rtopct">20%</b></li>
           <li><i class="brix-calc__dot brix-calc__dot--fake"></i>Fake <b data-out="fakepct">8%</b></li>
         </ul>
-        <p class="brix-calc__plan" data-out="plan"></p>
+        <p class="brix-calc__plan">Every plan includes unlimited COD orders. <a href="/pricing">Compare plan prices and fees</a>.</p>
         <details class="brix-calc__how">
           <summary>How these numbers are calculated</summary>
           <ul>

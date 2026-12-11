@@ -90,25 +90,19 @@ Fake numbers, wrong addresses and refused parcels (RTO) cost you shipping both w
 
 ### Pricing
 
-Every plan has every COD feature. Plans differ only in how many COD orders a month they
-include. Prices are in USD (Shopify app billing).
+Every plan has every COD feature and unlimited COD orders. Prices are in USD (Shopify
+app billing); plans differ by monthly price and transaction fee rate.
 
-| Plan | Tagline | Monthly | Yearly | COD orders a month |
-|------|---------|---------|--------|--------------------|
-| Free | Launch & learn | $0 | $0 | 50 |
-| Lite | Your first sales | $9 | $90 | 250 |
-| Starter | Grow your AOV | $29 | $290 | 500 |
-| Growth | Scaling stores | $59 | $590 | 2,000 |
-| Pro | High-volume brands | $79 | $790 | 5,000 |
-| Scale | Big catalogues, busy months | $99 | $990 | 10,000 |
-| Enterprise | No order limit | $199 | $1,990 | Unlimited |
+| Plan | Tagline | Monthly | Yearly | Transaction fee |
+|------|---------|---------|--------|------------------|
+| Free | Launch & learn | $0 | $0 | 1.25% |
+| Lite | Your first sales | $9 | $90 | 1% |
+| Starter | Grow your AOV | $29 | $290 | 0.5% |
+| Growth | Scaling stores | $59 | $590 | 0.25% |
+| Scale | Big catalogues, busy months | $99 | $990 | 0% |
 
 - Yearly price = 10 × monthly (about 2 months free).
 - Paid plans come with a **7-day free trial**.
-- Past the limit, the COD button pauses on the storefront until the 1st of next month, or
-  until the store picks a bigger plan.
-- To recommend a plan, pick the smallest plan whose limit is at least the store's monthly
-  COD orders.
 
 ### FAQs (approved answers)
 
@@ -124,9 +118,9 @@ include. Prices are in USD (Shopify app billing).
 - **How do you stop fake orders?** OTP for Indian numbers, plus limits per phone number and per IP address.
 - **Is my shoppers' data safe?** Phone numbers are stored hashed, not as plain text.
 - **Will COD reduce my returns?** OTP and prepaid discounts can help. Results depend on your products, prices and shoppers.
-- **Do paid plans have more features?** No. Every plan has every COD feature. Plans differ only in how many COD orders a month they include.
-- **What happens if I go past my plan's limit?** The COD button pauses on your storefront until the 1st of next month, or until you pick a bigger plan.
-- **Is there a free plan?** Yes. The Free plan has every COD feature and includes up to 50 COD orders a month.
+- **Do paid plans have more features?** No. Every plan has every COD feature and unlimited COD orders. Plans differ by monthly price and transaction fee rate.
+- **What is the transaction fee?** Each plan has the transaction fee rate shown in the pricing table.
+- **Is there a free plan?** Yes. The Free plan has every COD feature, unlimited COD orders and a 1.25% transaction fee.
 
 ---
 
@@ -227,8 +221,8 @@ both from Google Fonts:
 ### LP 1: Book a Demo (`/demo`)
 
 **Goal:** a booked call with a store that has volume.
-**Audience:** stores with about 2,000 or more COD orders a month (the Growth plan and up),
-and agencies that run several Shopify stores.
+**Audience:** stores with substantial COD business and agencies that run several Shopify
+stores. All plans include unlimited COD orders.
 
 **Sections**
 1. **Hero:** headline, one line of copy, and the form above the fold (on desktop, the
@@ -250,8 +244,7 @@ and agencies that run several Shopify stores.
 - Work email (required)
 - Phone or WhatsApp number (required)
 - Store URL, e.g. `yourstore.myshopify.com` (required)
-- COD orders a month (required). Use bands that match the plans: under 50, 50–250,
-  251–500, 501–2,000, 2,001–5,000, 5,001–10,000, or more than 10,000.
+- COD orders a month (required for lead context; plan eligibility is not order-limited).
 - Current COD setup: Shopify's built-in COD, another COD app, a custom form, or no COD yet
 - Biggest COD problem (optional): fake orders, RTO, shipping charges, low conversion, or
   tracking
@@ -325,7 +318,8 @@ already convinced.
 **Unscored questions (used to tailor the result):**
 - A. Where are most of your shoppers? India / outside India / both. If the answer is
   outside India, skip Q1 and score out of 80, scaled to 100.
-- B. COD orders a month, using the same bands as the demo form. This sets the recommended plan.
+- B. COD orders a month, using the same bands as the demo form. This helps tailor the result;
+  it does not determine plan eligibility.
 - C. What share of your orders are COD? Under 30% / 30–60% / over 60%.
 
 **Scored questions (100 points in total):**
