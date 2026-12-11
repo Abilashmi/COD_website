@@ -61,6 +61,7 @@ final class CaseStudyController extends BaseController
             return;
         }
         $id = CaseStudy::save($data, null, Auth::id());
+        $this->saveImageAlts($data, ['logo_id', 'featured_image_id']);
         $saved = CaseStudy::find($id);
         $now = Blog::displayStatus($saved);
         Activity::log($now === 'Draft' ? 'created' : ($now === 'Live' ? 'published' : 'scheduled'), 'case_study', $id, $data['brand_name']);
@@ -99,6 +100,7 @@ final class CaseStudyController extends BaseController
             return;
         }
         CaseStudy::save($data, (int) $id, Auth::id());
+        $this->saveImageAlts($data, ['logo_id', 'featured_image_id']);
         $saved = CaseStudy::find((int) $id);
         $was = Blog::displayStatus($existing);
         $now = Blog::displayStatus($saved);
@@ -309,6 +311,12 @@ final class CaseStudyController extends BaseController
         $slug = slugify($d['slug'] !== '' ? $d['slug'] : $brand) ?: 'preview';
         $logo = $d['logo_id'] ? Media::find($d['logo_id']) : null;
         $image = $d['featured_image_id'] ? Media::find($d['featured_image_id']) : null;
+        if ($logo) {
+            $logo['alt_text'] = $this->postedAlt('logo_id') ?? $logo['alt_text'];
+        }
+        if ($image) {
+            $image['alt_text'] = $this->postedAlt('featured_image_id') ?? $image['alt_text'];
+        }
         $now = date('Y-m-d H:i:s');
 
         $metrics = [];

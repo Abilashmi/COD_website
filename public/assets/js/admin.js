@@ -555,6 +555,16 @@
                 e.preventDefault(); // use the Image button so files go through the media library
             }
         });
+        // Double-click an image in the article to change its alt text.
+        area.addEventListener('dblclick', function (e) {
+            var img = e.target && e.target.tagName === 'IMG' ? e.target : null;
+            if (!img) { return; }
+            e.preventDefault();
+            var alt = window.prompt('Alt text for this image. Describe it for screen readers and search engines.', img.getAttribute('alt') || '');
+            if (alt === null) { return; }
+            img.setAttribute('alt', alt.trim().slice(0, 255));
+            self.sync();
+        });
         area.addEventListener('keydown', function (e) {
             if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
                 e.preventDefault();
@@ -921,6 +931,8 @@
             this.file = $('[data-picker-file]', m);
             this.body = $('[data-picker-drop]', m);
             this.selectedText = $('[data-picker-selected]', m);
+            this.altWrap = $('[data-picker-alt-wrap]', m);
+            this.alt = $('[data-picker-alt]', m);
             this.defaultText = this.selectedText.textContent;
             this.items = [];
             this.page = 1;
@@ -936,6 +948,9 @@
             });
             this.q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); } });
             this.folder.addEventListener('change', function () { self.load(true); });
+            this.alt.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); self.choose(); }
+            });
             this.file.addEventListener('change', function () {
                 Array.prototype.slice.call(self.file.files).forEach(function (f) { self.upload(f); });
                 self.file.value = '';
@@ -970,6 +985,8 @@
             this.selected = null;
             this.use.disabled = true;
             this.selectedText.textContent = this.defaultText;
+            this.altWrap.hidden = true;
+            this.alt.value = '';
             this.modal.hidden = false;
             document.body.classList.add('is-modal-open');
             this.load(true);
@@ -1049,16 +1066,41 @@
             btn.setAttribute('aria-selected', 'true');
             this.selected = item;
             this.use.disabled = false;
-            this.selectedText.textContent = 'Selected: ' + item.name + (item.width ? ' (' + item.width + '×' + item.height + ')' : '') +
-                (item.alt ? '' : '. Tip: add alt text in the media library.');
+            this.selectedText.textContent = 'Selected: ' + item.name + (item.width ? ' (' + item.width + '×' + item.height + ')' : '');
+            this.altWrap.hidden = false;
+            this.alt.value = item.alt || '';
+            fire(this.alt, 'input'); // refresh the character counter
         },
 
         choose: function () {
             if (!this.selected) { return; }
             var cb = this.onSelect;
             var item = this.selected;
+            var alt = this.alt.value.trim().slice(0, 255);
+            if (alt !== (item.alt || '')) {
+                item.alt = alt;
+                this.saveAlt(item.id, alt);
+            }
             this.close();
             if (cb) { cb(item); }
+        },
+
+        /* Store the alt text on the image in the media library, so it is filled in next time. */
+        saveAlt: function (id, alt) {
+            var fd = new FormData();
+            fd.append('alt_text', alt);
+            fetch('/admin/media/' + encodeURIComponent(id), {
+                method: 'POST',
+                body: fd,
+                credentials: 'same-origin',
+                headers: { 'X-CSRF-Token': csrfToken(), Accept: 'application/json' }
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (json) { if (!json.ok) { throw new Error(json.error || 'not saved'); } })
+                .catch(function (err) {
+                    // The alt text is still used for this image here; only the library copy failed.
+                    if (window.console) { console.warn('Alt text was not saved to the media library: ' + err.message); }
+                });
         },
 
         upload: function (file) {
@@ -1098,9 +1140,17 @@
             var name = $('[data-media-name]', field);
             var remove = $('[data-media-remove]', field);
             var chooseLabel = $('[data-media-choose-label]', field);
+            var alt = $('[data-media-alt]', field);
+            var altWrap = $('[data-media-alt-wrap]', field);
 
             function set(item) {
                 input.value = item ? item.id : '';
+                if (alt) {
+                    alt.value = item ? (item.alt || '') : '';
+                    alt.disabled = !item; // a disabled input is not posted, so no alt is saved without an image
+                    altWrap.hidden = !item;
+                    fire(alt, 'input'); // refresh the character counter
+                }
                 if (item) {
                     img.src = item.path;
                     img.hidden = false;

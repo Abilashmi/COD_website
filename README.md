@@ -63,11 +63,14 @@ For nginx, route every request that isn't a real file to `public/index.php`, and
    - Until it's set, "Install" buttons go to `/pricing`.
    - Plan buttons open the contact form as an install request for that plan, so leads
      land in Admin › Enquiries.
-2. **Pricing.** Check Admin › Pricing against your App Store listing.
+2. **Pricing.** Check the plans against your App Store listing.
    - The seed plans come from the BRIX COD app's plan config (`app/config/plans.js` in
      brix-cod-app): Free, Lite, Starter, Growth, Pro, Scale and Enterprise, priced by
      COD orders a month, with yearly billing at 10× monthly and a 7-day trial.
-   - The site shows exactly what is saved there.
+   - Pricing is not editable in the admin panel. Plans are rows in the `pricing_plans`
+     table; the currency symbol, trial length and pricing note are the `currency_symbol`,
+     `trial_days` and `pricing_note` rows in `site_settings`. Change them in phpMyAdmin
+     or with SQL. The site shows exactly what is saved there.
 3. **Contact email and social links.** Set these in Admin › Settings. Empty social links
    show no icon.
 4. **Sample content.**
@@ -138,24 +141,26 @@ and email, plus 20 per IP across all emails. Sessions end after 2 hours idle.
   - Rich-text editor, featured image from the media library, category and tags, author,
     reading time (auto or manual), SEO title and meta description with a search
     preview, URL slug.
+  - **Alt text**: type it under the featured image, or in the image picker when you
+    insert an image into the article. Double-click an image in the editor to change
+    its alt text later.
   - **Preview** shows unsaved changes in the real page template.
 - **Categories / Tags**: add, rename and delete.
 - **Case studies**
   - Brand, logo, industry, challenge, problems with the old COD process, solution,
     implementation, results, the BRIX COD features used, testimonial, featured image,
-    SEO, draft and publish.
+    SEO, draft and publish. The logo and featured image each have an alt text field.
   - **Metrics** are a repeater with a *Verified* checkbox per metric. Only verified
     metrics appear on the site, and only they get animated counters.
 - **Media**
   - Upload by drag and drop. Files are checked by content (finfo and getimagesize):
     JPG, PNG, WebP or GIF only, up to `UPLOAD_MAX_MB` (default 5 MB) and 6000px.
-  - Edit alt text and copy URLs.
+  - Edit alt text and copy URLs. Alt text belongs to the image, so editing it beside a
+    featured image, a logo, or in the picker updates it everywhere that image is used.
   - Delete is **safe**: a file that a post, story or setting still uses can't be
     deleted, and the admin shows where it's used.
 - **Enquiries**: the contact form inbox, with status (new, read, replied, archived)
   and a CSV export that is protected against spreadsheet formula injection.
-- **Pricing**: edit every plan (name, tagline, monthly and yearly price, COD-order
-  limit, active, order), the currency symbol and the trial length.
 - **Settings**
   - Install URL, contact email, footer text, default meta description, social image,
     posts per page and social links.

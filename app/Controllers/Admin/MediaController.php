@@ -93,11 +93,17 @@ final class MediaController extends BaseController
         $media = Media::find((int) $id) ?? $this->notFound('image');
         $alt = is_string($_POST['alt_text'] ?? null) ? trim($_POST['alt_text']) : '';
         if (mb_strlen($alt) > 255) {
+            if (wants_json()) {
+                json_response(['ok' => false, 'error' => 'Keep the alt text under 255 characters.'], 422);
+            }
             Session::flash('error', 'Keep the alt text under 255 characters.');
             redirect($this->back('/admin/media?id=' . (int) $id));
         }
         Media::updateAlt((int) $id, $alt);
         Activity::log('updated', 'media', (int) $id, $media['original_name']);
+        if (wants_json()) {
+            json_response(['ok' => true, 'alt' => $alt]); // the media picker saves alt text this way
+        }
         Session::flash('success', 'Alt text saved.');
         redirect($this->back('/admin/media?id=' . (int) $id));
     }

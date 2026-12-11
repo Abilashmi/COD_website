@@ -75,7 +75,7 @@ $text = static function (string $key, string $label, array $values, array $error
                     <?= Ui::error($errors, 'default_meta_description') ?>
                 </div>
                 <div class="<?= Ui::fieldClass($errors, 'og_image_id') ?>">
-                    <?= Ui::mediaField('og_image_id', 'Default social share image', $ogImage, 'media', 'Shown when a page without its own image is shared. 1200×630 works best.') ?>
+                    <?= Ui::mediaField('og_image_id', 'Default social share image', $ogImage, 'media', 'Shown when a page without its own image is shared. 1200×630 works best.', false) ?>
                     <?= Ui::error($errors, 'og_image_id') ?>
                 </div>
             </section>

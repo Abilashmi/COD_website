@@ -14,7 +14,7 @@ use App\Models\Setting;
 
 final class SettingsController extends BaseController
 {
-    /** Keys edited on this page (currency, trial and pricing note live on the Pricing page). */
+    /** Keys edited on this page. Pricing plans, currency, trial and pricing note are not editable in the admin. */
     private const KEYS = [
         'site_name', 'install_url', 'contact_email', 'footer_note',
         'default_meta_description', 'og_image_id', 'posts_per_page',

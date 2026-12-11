@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 
 use App\Core\Auth;
 use App\Models\Enquiry;
+use App\Models\Media;
 
 /**
  * Shared plumbing for admin controllers: rendering inside the admin layout,
@@ -71,6 +72,30 @@ abstract class BaseController
             }
         }
         return $errors;
+    }
+
+    /** Alt text typed beside an image field (posted as "{$field}_alt"), or null when none was sent. */
+    protected function postedAlt(string $field): ?string
+    {
+        $alt = $_POST[$field . '_alt'] ?? null;
+        return is_string($alt) ? mb_substr(trim($alt), 0, 255) : null;
+    }
+
+    /**
+     * Save the alt text typed beside each image field to that image in the media library.
+     *
+     * @param array<string, mixed> $data validated form data holding the media ids
+     * @param string[] $fields image id fields, e.g. ['featured_image_id']
+     */
+    protected function saveImageAlts(array $data, array $fields): void
+    {
+        foreach ($fields as $field) {
+            $id = (int) ($data[$field] ?? 0);
+            $alt = $this->postedAlt($field);
+            if ($id > 0 && $alt !== null) {
+                Media::updateAlt($id, $alt);
+            }
+        }
     }
 
     /** Current request path + query, for "back" fields on list pages. */

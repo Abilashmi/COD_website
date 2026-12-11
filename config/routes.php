@@ -84,9 +84,6 @@ $r->get('/admin/enquiries/{id}', [Admin\EnquiryController::class, 'show']);
 $r->post('/admin/enquiries/{id}/status', [Admin\EnquiryController::class, 'status']);
 $r->post('/admin/enquiries/{id}/delete', [Admin\EnquiryController::class, 'destroy']);
 
-$r->get('/admin/pricing', [Admin\PlanController::class, 'index']);
-$r->post('/admin/pricing', [Admin\PlanController::class, 'update']);
-
 $r->get('/admin/settings', [Admin\SettingsController::class, 'index']);
 $r->post('/admin/settings', [Admin\SettingsController::class, 'update']);
 $r->post('/admin/settings/account', [Admin\SettingsController::class, 'account']);

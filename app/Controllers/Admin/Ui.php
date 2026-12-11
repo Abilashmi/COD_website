@@ -98,10 +98,17 @@ final class Ui
         return View::make('admin/partials/editor', compact('name', 'label', 'value', 'errors', 'help', 'rows'));
     }
 
-    /** Media picker field: hidden id input, thumbnail, Choose / Remove buttons. */
-    public static function mediaField(string $name, string $label, ?array $media, string $folder = 'media', string $help = ''): string
+    /**
+     * Media picker field: hidden id input, thumbnail, Choose / Remove buttons and,
+     * when $withAlt is true, an alt text input posted as "{$name}_alt". The controller
+     * saves that alt text to the image in the media library (BaseController::saveImageAlts).
+     */
+    public static function mediaField(string $name, string $label, ?array $media, string $folder = 'media', string $help = '', bool $withAlt = true): string
     {
-        return View::make('admin/partials/media-field', compact('name', 'label', 'media', 'folder', 'help'));
+        // After a failed save the form is re-rendered from POST: keep what was typed.
+        $posted = $_POST[$name . '_alt'] ?? null;
+        $alt = is_string($posted) ? $posted : (string) ($media['alt_text'] ?? '');
+        return View::make('admin/partials/media-field', compact('name', 'label', 'media', 'folder', 'help', 'withAlt', 'alt'));
     }
 
     /** Character counter target for an input (rendered by admin.js). */

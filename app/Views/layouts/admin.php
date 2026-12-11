@@ -22,7 +22,6 @@ $items = [
     'case-studies' => ['Case Studies', '/admin/case-studies', 'trophy'],
     'media'        => ['Media', '/admin/media', 'image'],
     'enquiries'    => ['Enquiries', '/admin/enquiries', 'inbox'],
-    'pricing'      => ['Pricing', '/admin/pricing', 'card'],
     'settings'     => ['Settings', '/admin/settings', 'settings'],
 ];
 ?><!doctype html>
@@ -63,7 +62,7 @@ $items = [
         <?php foreach ($items as $key => [$label, $href, $ico]): ?>
             <?php if ($key === 'blogs'): ?></ul><p class="brix-a-nav__label">Content</p><ul><?php endif; ?>
             <?php if ($key === 'enquiries'): ?></ul><p class="brix-a-nav__label">Leads</p><ul><?php endif; ?>
-            <?php if ($key === 'pricing'): ?></ul><p class="brix-a-nav__label">Site</p><ul><?php endif; ?>
+            <?php if ($key === 'settings'): ?></ul><p class="brix-a-nav__label">Site</p><ul><?php endif; ?>
             <li>
                 <a href="<?= e($href) ?>" class="brix-a-nav__link<?= $nav === $key ? ' is-active' : '' ?>"<?= $nav === $key ? ' aria-current="page"' : '' ?>>
                     <?= icon($ico) ?>
@@ -149,6 +148,14 @@ $items = [
             <div class="brix-a-picker__dropzone" aria-hidden="true"><?= icon('image') ?><span>Drop the image to upload it</span></div>
         </div>
         <footer class="brix-a-modal__foot">
+            <div class="brix-a-picker__alt" data-picker-alt-wrap hidden>
+                <div class="brix-a-label-row">
+                    <label class="brix-a-label" for="brix-a-picker-alt">Alt text</label>
+                    <span class="brix-a-counter" data-counter-for="brix-a-picker-alt"></span>
+                </div>
+                <input type="text" class="brix-a-input brix-a-input--sm" id="brix-a-picker-alt" maxlength="255"
+                       placeholder="Describe the image for screen readers and search" data-picker-alt data-counter="125">
+            </div>
             <p class="brix-a-help" data-picker-selected>Select an image, or drop a file here to upload it. JPG, PNG, WebP or GIF up to <?= (int) config('upload_max_mb', 5) ?> MB.</p>
             <div class="brix-a-modal__actions">
                 <button type="button" class="brix-a-btn brix-a-btn--ghost" data-modal-close>Cancel</button>

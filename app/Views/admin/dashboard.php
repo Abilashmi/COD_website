@@ -56,7 +56,7 @@ $entityIcon = [
 $entityLink = static function (array $a): ?string {
     if ($a['action'] === 'deleted' || empty($a['entity_id'])) {
         return match ($a['entity_type']) {
-            'settings' => '/admin/settings', 'pricing' => '/admin/pricing', default => null,
+            'settings' => '/admin/settings', default => null,
         };
     }
     return match ($a['entity_type']) {
@@ -67,7 +67,6 @@ $entityLink = static function (array $a): ?string {
         'category'   => '/admin/categories',
         'tag'        => '/admin/tags',
         'settings'   => '/admin/settings',
-        'pricing'    => '/admin/pricing',
         default      => null,
     };
 };
@@ -234,7 +233,7 @@ $entityLink = static function (array $a): ?string {
             <a class="brix-a-quick__item" href="/admin/blogs/create"><span class="brix-a-quick__icon"><?= icon('edit') ?></span><span><strong>Write a blog post</strong><span class="brix-a-muted">Draft, schedule or publish</span></span></a>
             <a class="brix-a-quick__item" href="/admin/case-studies/create"><span class="brix-a-quick__icon"><?= icon('trophy') ?></span><span><strong>Add a case study</strong><span class="brix-a-muted">With verified metrics</span></span></a>
             <a class="brix-a-quick__item" href="/admin/media"><span class="brix-a-quick__icon"><?= icon('image') ?></span><span><strong>Upload media</strong><span class="brix-a-muted">JPG, PNG, WebP or GIF</span></span></a>
-            <a class="brix-a-quick__item" href="/admin/pricing"><span class="brix-a-quick__icon"><?= icon('card') ?></span><span><strong>Check pricing</strong><span class="brix-a-muted">Plans shown on the site</span></span></a>
+            <a class="brix-a-quick__item" href="/admin/settings"><span class="brix-a-quick__icon"><?= icon('settings') ?></span><span><strong>Site settings</strong><span class="brix-a-muted">Install link, contact email, socials</span></span></a>
         </div>
     </section>
 </div>

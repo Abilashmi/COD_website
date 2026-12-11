@@ -61,6 +61,7 @@ final class BlogController extends BaseController
             return;
         }
         $id = Blog::save($data, null, Auth::id());
+        $this->saveImageAlts($data, ['featured_image_id']);
         [$status] = publish_state($data['status'], $data['published_at']);
         $saved = Blog::find($id);
         Activity::log($status === 'draft' ? 'created' : $status, 'blog', $id, $data['title']);
@@ -100,6 +101,7 @@ final class BlogController extends BaseController
             return;
         }
         Blog::save($data, (int) $id, Auth::id());
+        $this->saveImageAlts($data, ['featured_image_id']);
         $saved = Blog::find((int) $id);
         $was = Blog::displayStatus($existing);
         $now = Blog::displayStatus($saved);
@@ -255,6 +257,9 @@ final class BlogController extends BaseController
         $slug = slugify($d['slug'] !== '' ? $d['slug'] : $title) ?: 'preview';
         $category = $d['category_id'] ? Category::find($d['category_id']) : null;
         $media = $d['featured_image_id'] ? Media::find($d['featured_image_id']) : null;
+        if ($media) {
+            $media['alt_text'] = $this->postedAlt('featured_image_id') ?? $media['alt_text'];
+        }
         $now = date('Y-m-d H:i:s');
 
         return [
