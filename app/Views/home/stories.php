@@ -2,10 +2,7 @@
 <section class="brix-section brix-stories-sec" id="stories" aria-labelledby="brix-stories-title">
   <div class="brix-container">
     <div class="brix-section-head brix-section-head--split">
-      <div data-reveal>
-        <p class="brix-eyebrow"><b>08</b> Customer stories</p>
-        <h2 class="brix-h2" id="brix-stories-title">Real stores. <span class="brix-grad">Verified results.</span></h2>
-      </div>
+      <h2 class="brix-h2" id="brix-stories-title" data-reveal>Real stores. Verified results.</h2>
       <div data-reveal>
         <p class="brix-lead">How Shopify stores set up Cash on Delivery with BRIX COD, in their own words and with numbers they have confirmed.</p>
         <?php if ($stories): ?><a class="brix-link" href="/case-studies">All customer stories <?= icon('arrow-right') ?></a><?php endif; ?>

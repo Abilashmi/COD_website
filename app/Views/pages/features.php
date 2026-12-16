@@ -6,74 +6,88 @@ $what = content('what');
 // Original FAQ answers that belong to each feature (by index in content('faqs')).
 $related = ['otp' => [1, 2], 'fees' => [3], 'prepaid' => [4], 'products' => [5], 'buttons' => [6], 'shipping' => [7], 'analytics' => [8], 'protection' => [9, 10], 'popup' => [0]];
 $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
+$total = count($features);
+// Empty pixel rows under a sprite, so it can stand on the platform instead of floating.
+$foot = static fn (string $s) => count($rows = sprite_rows($s)) - 1 - max(array_keys(array_filter($rows, static fn ($r) => trim($r, '.') !== '')));
 ?>
-<section class="brix-page-hero brix-page-hero--features">
-  <div class="brix-page-hero__bg" aria-hidden="true"></div>
-  <div class="brix-container">
+<section class="brix-stage brix-on-black">
+  <div class="brix-container brix-stage__in">
     <nav class="brix-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Features</span></nav>
-    <p class="brix-eyebrow">Features</p>
-    <h1 class="brix-h1">Every COD feature, <span class="brix-grad">explained.</span></h1>
+    <h1 class="brix-h1">Every COD feature, explained.</h1>
     <p class="brix-lead"><?= e($what['body']) ?></p>
-    <div class="brix-page-hero__actions">
-      <a class="brix-btn brix-btn--primary brix-btn--lg" href="<?= e(install_url()) ?>"<?= $ext ?>><span>Install Free</span><?= icon('arrow-right', 'brix-btn__arrow') ?></a>
+    <div class="brix-stage__actions">
+      <a class="brix-btn brix-btn--lg" href="<?= e(install_url()) ?>"<?= $ext ?>><span>Install Free</span><?= icon('arrow-right', 'brix-btn__arrow') ?></a>
       <a class="brix-btn brix-btn--ghost brix-btn--lg" href="/pricing"><span>See pricing</span></a>
     </div>
-    <ul class="brix-jump" aria-label="Jump to a feature">
+  </div>
+  <?= partial('scene', ['scene' => 'features']) ?>
+</section>
+
+<section class="brix-section brix-section--tight" aria-labelledby="brix-pick-title">
+  <div class="brix-container">
+    <div class="brix-section-head brix-section-head--split" data-reveal>
+      <h2 class="brix-h2" id="brix-pick-title">Pick a feature</h2>
+      <p class="brix-lead">Jump to any of the <?= $total ?>. Try its demo and it is added to your collection: <b class="brix-count"><span data-level-count>0</span> of <?= $total ?></b></p>
+    </div>
+    <ol class="brix-picks">
       <?php $n = 0; foreach ($features as $key => $f): $n++; ?>
-      <li><a href="#feature-<?= e($key) ?>"><span><?= str_pad((string) $n, 2, '0', STR_PAD_LEFT) ?></span><?= e($f['name']) ?></a></li>
+      <li data-reveal><a class="brix-pick" href="#feature-<?= e($key) ?>" data-level-pick="<?= e($key) ?>">
+        <span class="brix-pick__num"><?= $n ?></span><?= sprite($f['sprite']) ?><span class="brix-pick__name"><?= e($f['name']) ?></span>
+      </a></li>
       <?php endforeach; ?>
-    </ul>
+    </ol>
   </div>
 </section>
 
-<section class="brix-section brix-section--tight brix-why">
+<section class="brix-section brix-section--tight brix-why" aria-labelledby="brix-why-title">
   <div class="brix-container">
     <div class="brix-section-head brix-section-head--split">
-      <div data-reveal>
-        <p class="brix-eyebrow">Why</p>
-        <h2 class="brix-h2">Why Do You Need a COD App?</h2>
-      </div>
+      <h2 class="brix-h2" id="brix-why-title" data-reveal>Why Do You Need a COD App?</h2>
       <div class="brix-why__paras" data-reveal><?php foreach ($why['paras'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?></div>
     </div>
-    <div class="brix-why__grid">
+    <ol class="brix-strip" data-reveal>
       <?php foreach ($why['cards'] as $i => $c): ?>
-      <article class="brix-why__card" data-reveal>
-        <span class="brix-why__num"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-        <span class="brix-why__icon"><?= icon($c['icon']) ?></span>
+      <li class="brix-strip__panel<?= $i === 1 ? ' brix-on-black' : '' ?>">
+        <div class="brix-strip__art"><?= sprite($c['sprite']) ?></div>
         <h3 class="brix-h3"><?= e($c['title']) ?></h3>
         <p><?= e($c['body']) ?></p>
-      </article>
+      </li>
       <?php endforeach; ?>
-    </div>
+    </ol>
   </div>
 </section>
 
-<section class="brix-section brix-section--wash brix-flist" aria-label="All features">
+<section class="brix-section brix-levels" aria-label="All features">
   <div class="brix-container">
     <?php $n = 0; foreach ($features as $key => $f): $n++; ?>
-    <article class="brix-frow<?= $n % 2 === 0 ? ' brix-frow--flip' : '' ?>" id="feature-<?= e($key) ?>">
-      <div class="brix-frow__copy" data-reveal>
-        <p class="brix-frow__num"><span><?= str_pad((string) $n, 2, '0', STR_PAD_LEFT) ?></span> / 12</p>
-        <div class="brix-frow__title">
-          <span class="brix-frow__icon"><?= icon($f['icon']) ?></span>
-          <h2 class="brix-h3"><?= e($f['name']) ?></h2>
+    <article class="brix-level brix-brick<?= $n % 2 === 0 ? ' brix-level--flip brix-on-black' : '' ?>" id="feature-<?= e($key) ?>" data-level="<?= e($key) ?>" data-reveal>
+      <div class="brix-level__on" style="--f:<?= $foot($f['sprite']) ?>"><?= sprite($f['sprite']) ?></div>
+      <div class="brix-level__copy">
+        <div class="brix-level__head">
+          <span class="brix-level__num" aria-hidden="true"><?= $n ?></span>
+          <h2 class="brix-level__name"><?= e($f['name']) ?></h2>
         </div>
         <?php if (!empty($f['alias']) || !empty($f['chip'])): ?>
-        <p class="brix-frow__tags">
-          <?php if (!empty($f['alias'])): ?><span class="brix-chip brix-chip--soft"><?= e($f['alias']) ?></span><?php endif; ?>
+        <p class="brix-level__tags">
+          <?php if (!empty($f['alias'])): ?><span class="brix-chip"><?= e($f['alias']) ?></span><?php endif; ?>
           <?php if (!empty($f['chip'])): ?><span class="brix-chip"><?= e($f['chip']) ?></span><?php endif; ?>
         </p>
         <?php endif; ?>
-        <p class="brix-frow__desc"><?= e($f['desc']) ?></p>
-        <ul class="brix-frow__points">
-          <?php foreach ($f['points'] as $pt): ?><li><?= icon('check') ?> <?= e($pt) ?></li><?php endforeach; ?>
+        <p class="brix-level__desc"><?= e($f['desc']) ?></p>
+        <ul class="brix-level__points">
+          <?php foreach ($f['points'] as $pt): ?><li><?= sprite('tick') ?><span><?= e($pt) ?></span></li><?php endforeach; ?>
         </ul>
-        <?php foreach ($related[$key] ?? [] as $qi): ?>
-        <div class="brix-frow__qa"><b><?= e($faqs[$qi]['q']) ?></b><p><?= e($faqs[$qi]['a']) ?></p></div>
-        <?php endforeach; ?>
+        <?php if (!empty($related[$key])): ?>
+        <div class="brix-bubble">
+          <?= sprite('brick', 'brix-bubble__who') ?>
+          <div class="brix-bubble__text">
+            <?php foreach ($related[$key] as $qi): ?><div><h3><?= e($faqs[$qi]['q']) ?></h3><p><?= e($faqs[$qi]['a']) ?></p></div><?php endforeach; ?>
+          </div>
+        </div>
+        <?php endif; ?>
       </div>
-      <div class="brix-frow__demo<?= in_array($key, ['otp', 'protection'], true) ? ' brix-frow__demo--dark' : '' ?>" data-reveal>
-        <span class="brix-frow__badge"><?= icon('cursor') ?> Try it · sample data</span>
+      <div class="brix-level__demo" data-level-demo>
+        <p class="brix-level__hint"><span>Try it. Sample data.</span><b data-level-state hidden><?= sprite('tick') ?> Collected</b></p>
         <?= partial('mini', ['key' => $key]) ?>
       </div>
     </article>
@@ -81,21 +95,18 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
   </div>
 </section>
 
-<section class="brix-section brix-section--tight brix-pwho" aria-labelledby="brix-pwho-title">
+<section class="brix-section brix-section--tight" aria-labelledby="brix-pwho-title">
   <div class="brix-container">
-    <div class="brix-section-head brix-section-head--center" data-reveal>
-      <p class="brix-eyebrow">Who</p>
-      <h2 class="brix-h2" id="brix-pwho-title">Who Is BRIX COD For?</h2>
-    </div>
-    <div class="brix-pwho__grid">
+    <h2 class="brix-h2 brix-menu__title" id="brix-pwho-title" data-reveal>Who Is BRIX COD For?</h2>
+    <ul class="brix-menu">
       <?php foreach (content('who') as $w): ?>
-      <article class="brix-pwho__card" data-reveal>
-        <span class="brix-pwho__icon"><?= icon($w['icon']) ?></span>
-        <h3 class="brix-h3"><?= e($w['title']) ?></h3>
+      <li data-reveal>
+        <?= sprite($w['sprite']) ?>
+        <h3 class="brix-menu__name"><?= e($w['title']) ?></h3>
         <p><?= e($w['body']) ?></p>
-      </article>
+      </li>
       <?php endforeach; ?>
-    </div>
+    </ul>
   </div>
 </section>
 

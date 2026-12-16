@@ -395,3 +395,34 @@ function brand_mark(string $class = ''): string
         . '<path fill="#fff" d="M182 745q90 153 333 153 202 0 345-140l-6-6q-170 86-339 86-170 0-333-93zM750 712q75-9 160-1 18 2 12 22-35 76-77 135-7 3-5-6 13-48 47-124-75-6-135-22-6-2-2-4z"/>'
         . '</svg>';
 }
+
+/** Rows of pixels for one sprite, or every sprite when no name is given. See config/sprites.php. */
+function sprite_rows(?string $name = null): array
+{
+    static $all = null;
+    $all ??= require BASE_PATH . '/config/sprites.php';
+    return $name === null ? $all : ($all[$name] ?? []);
+}
+
+/** Pixel art as inline SVG. Decorative: the text next to it carries the meaning. */
+function sprite(string $name, string $class = ''): string
+{
+    static $cache = [];
+    if (!isset($cache[$name])) {
+        $rows = sprite_rows($name);
+        $paths = ['#' => '', 'o' => ''];
+        foreach ($rows as $y => $row) {
+            preg_match_all('/#+|o+/', $row, $runs, PREG_OFFSET_CAPTURE);
+            foreach ($runs[0] as [$run, $x]) {
+                $w = strlen($run);
+                $paths[$run[0]] .= "M{$x} {$y}h{$w}v1h-{$w}z";
+            }
+        }
+        $cache[$name] = [strlen($rows[0] ?? ''), count($rows), $paths];
+    }
+    [$w, $h, $paths] = $cache[$name];
+    return '<svg class="brix-sprite brix-sprite--' . e($name) . ($class !== '' ? ' ' . e($class) : '') . '" viewBox="0 0 ' . $w . ' ' . $h . '" shape-rendering="crispEdges" aria-hidden="true" focusable="false">'
+        . '<path fill="currentColor" d="' . $paths['#'] . '"/>'
+        . ($paths['o'] !== '' ? '<path class="brix-sprite__paper" d="' . $paths['o'] . '"/>' : '')
+        . '</svg>';
+}

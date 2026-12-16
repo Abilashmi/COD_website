@@ -21,7 +21,8 @@ final class Plan
         foreach ($rows as &$p) {
             $p['monthly_price'] = (float) $p['monthly_price'];
             $p['annual_price'] = $p['annual_price'] === null ? null : (float) $p['annual_price'];
-            $p['transaction_fee_percent'] = (float) $p['transaction_fee_percent'];
+            // null until database/update_pricing.sql has added the column; the fee line is then left out.
+            $p['transaction_fee_percent'] = isset($p['transaction_fee_percent']) ? (float) $p['transaction_fee_percent'] : null;
             $p['order_limit'] = $p['order_limit'] === null ? null : (int) $p['order_limit'];
             $p['is_free'] = $p['monthly_price'] <= 0;
             $p['annual_saving'] = ($p['annual_price'] !== null && !$p['is_free'])

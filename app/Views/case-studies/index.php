@@ -2,14 +2,13 @@
 /** @var array $result  @var array $industries  @var string $industry */
 $items = $result['items'];
 ?>
-<section class="brix-page-hero brix-page-hero--stories">
-  <div class="brix-page-hero__bg" aria-hidden="true"></div>
-  <div class="brix-container">
+<section class="brix-stage brix-on-black">
+  <div class="brix-container brix-stage__in">
     <nav class="brix-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Case Studies</span></nav>
-    <p class="brix-eyebrow">Case studies</p>
-    <h1 class="brix-h1">Customer stories, <span class="brix-grad">verified.</span></h1>
+    <h1 class="brix-h1">Customer stories, verified.</h1>
     <p class="brix-lead">How Shopify stores run Cash on Delivery with BRIX COD: the challenge, the setup, and only the results each customer has confirmed.</p>
   </div>
+  <?= partial('scene', ['scene' => 'stories']) ?>
 </section>
 
 <section class="brix-section brix-section--tight" data-story-listing data-base="/case-studies">

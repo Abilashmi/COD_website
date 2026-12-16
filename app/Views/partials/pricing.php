@@ -33,7 +33,7 @@ $trial = (int) setting('trial_days', '0');
   <div class="brix-plans" data-plans>
     <?php foreach ($plans as $i => $p):
         $hasYear = !$p['is_free'] && $p['annual_price'] !== null;
-        $fee = rtrim(rtrim(number_format($p['transaction_fee_percent'], 2, '.', ''), '0'), '.');
+        $fee = $p['transaction_fee_percent'] === null ? null : rtrim(rtrim(number_format($p['transaction_fee_percent'], 2, '.', ''), '0'), '.');
     ?>
     <article class="brix-plan<?= $p['is_free'] ? ' brix-plan--free' : '' ?>" style="--i:<?= $i ?>">
       <header class="brix-plan__head">
@@ -56,7 +56,7 @@ $trial = (int) setting('trial_days', '0');
         <?php else: ?>Billed monthly<?php endif; ?>
       </p>
       <p class="brix-plan__orders"><?= icon('package') ?> Unlimited COD orders</p>
-      <p class="brix-plan__fee"><span>COD transaction fee</span><strong><?= e($fee) ?>%</strong></p>
+      <?php if ($fee !== null): ?><p class="brix-plan__fee"><span>COD transaction fee</span><strong><?= e($fee) ?>%</strong></p><?php endif; ?>
       <ul class="brix-plan__list">
         <li><?= icon('check') ?> Every COD feature</li>
         <li><?= icon('check') ?> OTP for +91 numbers</li>

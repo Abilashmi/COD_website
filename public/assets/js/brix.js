@@ -11,19 +11,23 @@
   /* ------------------------------------------------ header + progress */
   const header = $('[data-brix-header]');
   const progress = $('[data-brix-progress]');
+  const article = $('[data-article]');
   let lastY = window.scrollY;
   let ticking = false;
+  let parked;
   const onScroll = () => {
     const y = window.scrollY;
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 8);
-      const menuOpen = document.body.classList.contains('brix-menu-open');
-      header.classList.toggle('is-hidden', !menuOpen && y > 520 && y > lastY + 4);
-      if (y < lastY - 4) header.classList.remove('is-hidden');
-    }
+    if (header) header.classList.toggle('is-scrolled', y > 8 || document.body.classList.contains('brix-menu-open'));
     if (progress) {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
+      // On an article the bike reaches the end when the article does, not the footer.
+      const h = article ? article.offsetTop + article.offsetHeight - window.innerHeight : document.documentElement.scrollHeight - window.innerHeight;
       progress.style.setProperty('--p', h > 0 ? Math.min(1, y / h).toFixed(4) : 0);
+      if (y !== lastY) {
+        progress.classList.add('is-riding');
+        progress.classList.toggle('is-back', y < lastY);
+        clearTimeout(parked);
+        parked = setTimeout(() => progress.classList.remove('is-riding'), 180);
+      }
     }
     lastY = y;
     ticking = false;
@@ -54,7 +58,7 @@
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       mobile.hidden = !open;
       document.body.classList.toggle('brix-menu-open', open);
-      if (open) { header && header.classList.add('is-scrolled'); }
+      onScroll();
     };
     burger.addEventListener('click', () => set(burger.getAttribute('aria-expanded') !== 'true'));
     $$('a', mobile).forEach((a) => a.addEventListener('click', () => set(false)));
@@ -148,6 +152,7 @@
   $$('[data-brix-pricing]').forEach((root) => {
     $$('[data-billing-set]', root).forEach((b) => b.addEventListener('click', () => {
       root.dataset.billing = b.dataset.billingSet;
+      root.classList.add('is-flipped');
       $$('[data-billing-set]', root).forEach((x) => x.setAttribute('aria-checked', String(x === b)));
     }));
   });
@@ -161,6 +166,15 @@
       $$('[data-error-for]', form).forEach((e) => { e.textContent = ''; e.hidden = true; });
       status.hidden = true;
     };
+    // Once a field is put right, it stops being marked as wrong.
+    form.addEventListener('input', (e) => {
+      const f = e.target;
+      if (!f.hasAttribute('aria-invalid') || !f.checkValidity()) return;
+      f.removeAttribute('aria-invalid');
+      const holder = $(`[data-error-for="${f.name}"]`, form);
+      if (holder) { holder.textContent = ''; holder.hidden = true; }
+      if (!$('[aria-invalid]', form)) status.hidden = true;
+    });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       clear();
@@ -291,34 +305,22 @@
     window.addEventListener('popstate', () => window.location.reload());
   }
 
-  /* ------------------------------------------- TOC + reading progress */
+  /* ------------------------------------------------ table of contents */
   const toc = $('[data-toc]');
-  if (toc && 'IntersectionObserver' in window) {
+  if (toc) {
     const links = $$('a[href^="#"]', toc);
-    const map = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
-    const heads = Array.from(map.keys()).map((id) => document.getElementById(id)).filter(Boolean);
-    const sio = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          links.forEach((l) => l.removeAttribute('aria-current'));
-          const a = map.get(en.target.id);
-          if (a) a.setAttribute('aria-current', 'true');
-        }
+    const stops = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    const mark = () => {
+      let at = -1;
+      stops.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= window.innerHeight * 0.3) at = i; });
+      links.forEach((l, i) => {
+        l.classList.toggle('is-past', i < at);
+        if (i === at) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
       });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    heads.forEach((h) => sio.observe(h));
-  }
-  const reading = $('[data-read-progress]');
-  const article = $('[data-article]');
-  if (reading && article) {
-    const upd = () => {
-      const r = article.getBoundingClientRect();
-      const total = r.height - window.innerHeight * 0.6;
-      const k = Math.max(0, Math.min(1, -r.top / (total || 1)));
-      reading.style.setProperty('--p', k.toFixed(4));
     };
-    window.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
-    upd();
+    let queued = false;
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });
+    mark();
   }
 
   /* ---------------------------------------------------- copy link */

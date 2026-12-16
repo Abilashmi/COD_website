@@ -16,11 +16,10 @@ $num = 0;
 $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
 ?>
 <article class="brix-case">
-  <header class="brix-case__hero">
-    <div class="brix-case__bg" aria-hidden="true"></div>
+  <header class="brix-case__hero brix-on-black">
     <div class="brix-container brix-case__heroin">
       <div class="brix-case__intro">
-        <nav class="brix-crumbs brix-crumbs--light" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies">Case Studies</a><span aria-hidden="true">/</span><span aria-current="page"><?= e($story['brand_name']) ?></span></nav>
+        <nav class="brix-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies">Case Studies</a><span aria-hidden="true">/</span><span aria-current="page"><?= e($story['brand_name']) ?></span></nav>
         <div class="brix-case__brand">
           <span class="brix-case__logo"><?= $story['logo'] ? picture($story['logo'], '', true, '72px') : '<span>' . e($initials) . '</span>' ?></span>
           <span>
@@ -39,16 +38,16 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
   <div class="brix-container brix-case__layout">
     <aside class="brix-case__nav" aria-label="Story chapters">
       <p>The story</p>
-      <ol>
-        <?php $i = 0; foreach ($chapters as $id => $label): $i++; ?><li><a href="#ch-<?= e($id) ?>"><span><?= str_pad((string) $i, 2, '0', STR_PAD_LEFT) ?></span><?= e($label) ?></a></li><?php endforeach; ?>
-        <li><a href="#ch-cta"><span><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>Try BRIX COD</a></li>
+      <ol data-toc>
+        <?php $i = 0; foreach ($chapters as $id => $label): $i++; ?><li><a href="#ch-<?= e($id) ?>"><span><?= $i ?></span><?= e($label) ?></a></li><?php endforeach; ?>
+        <li><a href="#ch-cta"><span><?= $i + 1 ?></span>Try BRIX COD</a></li>
       </ol>
     </aside>
 
     <div class="brix-case__main">
       <?php foreach (['introduction', 'challenge', 'existing_problems'] as $k): if (!isset($chapters[$k])) continue; $num++; ?>
       <section class="brix-chapter" id="ch-<?= $k ?>" data-reveal>
-        <p class="brix-chapter__num"><?= str_pad((string) $num, 2, '0', STR_PAD_LEFT) ?></p>
+        <p class="brix-chapter__num"><?= $num ?></p>
         <h2 class="brix-chapter__title"><?= e($chapters[$k]) ?></h2>
         <div class="brix-prose"><?= $story[$k] /* sanitised on save */ ?></div>
       </section>
@@ -56,7 +55,7 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
 
       <?php if (isset($chapters['implementation'])): $num++; ?>
       <section class="brix-chapter" id="ch-implementation" data-reveal>
-        <p class="brix-chapter__num"><?= str_pad((string) $num, 2, '0', STR_PAD_LEFT) ?></p>
+        <p class="brix-chapter__num"><?= $num ?></p>
         <h2 class="brix-chapter__title">BRIX COD implementation</h2>
         <?php if (trim(strip_tags((string) $story['solution'])) !== ''): ?><div class="brix-prose"><?= $story['solution'] ?></div><?php endif; ?>
         <?php if (trim(strip_tags((string) $story['implementation'])) !== ''): ?><div class="brix-prose"><?= $story['implementation'] ?></div><?php endif; ?>
@@ -64,7 +63,7 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
         <p class="brix-chapter__sub">Features used</p>
         <ul class="brix-case__features">
           <?php foreach ($story['features'] as $fk): if (!isset($features[$fk])) continue; ?>
-          <li><a href="/features#feature-<?= e($fk) ?>"><span><?= icon($features[$fk]['icon']) ?></span><?= e($features[$fk]['name']) ?></a></li>
+          <li><a href="/features#feature-<?= e($fk) ?>"><?= sprite($features[$fk]['sprite']) ?><?= e($features[$fk]['name']) ?></a></li>
           <?php endforeach; ?>
         </ul>
         <?php endif; ?>
@@ -73,7 +72,7 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
 
       <?php if (isset($chapters['results'])): $num++; ?>
       <section class="brix-chapter" id="ch-results" data-reveal>
-        <p class="brix-chapter__num"><?= str_pad((string) $num, 2, '0', STR_PAD_LEFT) ?></p>
+        <p class="brix-chapter__num"><?= $num ?></p>
         <h2 class="brix-chapter__title">Results and metrics</h2>
         <?php if (!empty($story['metrics'])): ?>
         <dl class="brix-metrics">
@@ -95,7 +94,7 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
 
       <?php if (isset($chapters['testimonial'])): $num++; ?>
       <section class="brix-chapter brix-chapter--quote" id="ch-testimonial" data-reveal>
-        <p class="brix-chapter__num"><?= str_pad((string) $num, 2, '0', STR_PAD_LEFT) ?></p>
+        <p class="brix-chapter__num"><?= $num ?></p>
         <figure class="brix-quote">
           <?= icon('quote', 'brix-quote__mark') ?>
           <blockquote><p><?= e($story['testimonial_quote']) ?></p></blockquote>
@@ -104,15 +103,15 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
       </section>
       <?php endif; ?>
 
-      <section class="brix-case__cta" id="ch-cta">
+      <section class="brix-article__cta brix-on-black" id="ch-cta">
+        <?= sprite('shop') ?>
         <div>
-          <p class="brix-eyebrow brix-eyebrow--light">Your store next</p>
           <h2>Run COD like <?= e($story['brand_name']) ?>.</h2>
           <p>A quick COD form, OTP checks for India, fees, shipping rules and a clear view of every order.</p>
         </div>
         <div class="brix-article__cta-actions">
-          <a class="brix-btn brix-btn--light" href="<?= e(install_url()) ?>"<?= $ext ?>><span>Install BRIX COD Free</span><?= icon('arrow-right', 'brix-btn__arrow') ?></a>
-          <a class="brix-btn brix-btn--outline-light" href="/features"><span>See every feature</span></a>
+          <a class="brix-btn" href="<?= e(install_url()) ?>"<?= $ext ?>><span>Install BRIX COD Free</span><?= icon('arrow-right', 'brix-btn__arrow') ?></a>
+          <a class="brix-btn brix-btn--ghost" href="/features"><span>See every feature</span></a>
         </div>
       </section>
     </div>

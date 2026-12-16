@@ -4,7 +4,7 @@ $sizes = '(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 400px';
 ?>
 <article class="brix-post-card" data-reveal>
   <div class="brix-post-card__media">
-    <?= $post['image'] ? picture($post['image'], 'brix-post-card__img', false, $sizes) : partial('cover', ['seed' => $post['slug'], 'label' => $post['category_name'] ?? '', 'slug' => $post['category_slug'] ?? '']) ?>
+    <?= $post['image'] ? picture($post['image'], 'brix-post-card__img', false, $sizes) : partial('cover', ['seed' => $post['slug'], 'label' => '', 'slug' => $post['category_slug'] ?? '']) ?>
   </div>
   <div class="brix-post-card__body">
     <div class="brix-post-card__meta">

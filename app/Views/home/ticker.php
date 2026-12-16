@@ -1,12 +1,11 @@
 <?php $items = content('ticker'); ?>
-<div class="brix-ticker" role="region" aria-label="BRIX COD capabilities">
-  <div class="brix-ticker__track">
+<div class="brix-belt" role="region" aria-label="BRIX COD capabilities">
+  <div class="brix-belt__track">
     <?php for ($copy = 0; $copy < 2; $copy++): ?>
-    <ul class="brix-ticker__list"<?= $copy ? ' aria-hidden="true"' : '' ?>>
-      <?php foreach ($items as $item): ?>
-      <li><span class="brix-ticker__dot" aria-hidden="true"></span><?= e($item) ?></li>
-      <?php endforeach; ?>
+    <ul class="brix-belt__list"<?= $copy ? ' aria-hidden="true"' : '' ?>>
+      <?php foreach ($items as $item): ?><li><?= e($item) ?></li><?php endforeach; ?>
     </ul>
     <?php endfor; ?>
   </div>
+  <div class="brix-belt__rollers" aria-hidden="true"></div>
 </div>

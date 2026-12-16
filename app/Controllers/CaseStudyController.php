@@ -54,9 +54,8 @@ final class CaseStudyController
         view('case-studies/show', [
             'story'   => $story,
             'related' => !empty($story['id']) ? CaseStudy::related($story, 2) : [],
-            'preview'  => $preview,
-            'page'     => 'case-studies',
-            'darkHero' => true,
+            'preview' => $preview,
+            'page'    => 'case-studies',
             'seo'     => [
                 'title'       => $story['seo_title'] ?: $story['brand_name'] . ': ' . $story['title'],
                 'description' => $story['meta_description'] ?: $story['summary'],

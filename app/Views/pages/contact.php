@@ -7,23 +7,35 @@ $err = static function (string $k) use ($errors): string {
 $inv = static fn (string $k) => isset($errors[$k]) ? ' aria-invalid="true"' : '';
 $email = setting('contact_email');
 ?>
-<section class="brix-page-hero brix-page-hero--contact">
-  <div class="brix-page-hero__bg" aria-hidden="true"></div>
+<section class="brix-stage brix-on-black">
+  <div class="brix-container brix-stage__in">
+    <nav class="brix-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+    <h1 class="brix-h1">Talk to the BRIX COD team.</h1>
+    <p class="brix-lead">Questions about installing BRIX COD, choosing a plan or setting up OTP, fees and shipping? Send a message and we will reply by email.</p>
+  </div>
+  <?= partial('scene', ['scene' => 'contact']) ?>
+</section>
+
+<section class="brix-section brix-section--tight" id="message">
   <div class="brix-container brix-contact">
-    <div class="brix-contact__intro">
-      <nav class="brix-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
-      <p class="brix-eyebrow">Contact</p>
-      <h1 class="brix-h1">Talk to the <span class="brix-grad">BRIX COD</span> team.</h1>
-      <p class="brix-lead">Questions about installing BRIX COD, choosing a plan or setting up OTP, fees and shipping? Send a message and we will reply by email.</p>
-      <ul class="brix-contact__cards">
-        <li><span><?= icon('store') ?></span><b>Installing</b><small>Get BRIX COD on your Shopify store.</small></li>
-        <li><span><?= icon('sliders') ?></span><b>Setup help</b><small>COD form, OTP, fees and shipping rules.</small></li>
-        <li><span><?= icon('star') ?></span><b>Customer stories</b><small>Share how your store uses BRIX COD.</small></li>
+    <div class="brix-contact__side">
+      <h2 class="brix-h3 brix-contact__ask" id="brix-topic-title">What is it about?</h2>
+      <ul class="brix-topics" aria-labelledby="brix-topic-title">
+        <?php foreach ([['install', 'shop', 'Installing', 'Get BRIX COD on your Shopify store.'], ['setup', 'controls', 'Setup help', 'COD form, OTP, fees and shipping rules.'], ['story', 'trophy', 'Customer stories', 'Share how your store uses BRIX COD.']] as [$key, $art, $name, $about]): ?>
+        <li><a class="brix-topic" href="/contact?topic=<?= e($key) ?>#message" data-topic="<?= e($key) ?>"<?= ($values['topic'] ?? '') === $key ? ' aria-current="true"' : '' ?>><?= sprite($art) ?><span><b><?= e($name) ?></b><small><?= e($about) ?></small></span></a></li>
+        <?php endforeach; ?>
       </ul>
       <?php if ($email !== ''): ?><p class="brix-contact__mail"><?= icon('mail') ?> Or email <a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></p><?php endif; ?>
     </div>
 
-    <div class="brix-contact__panel">
+    <div class="brix-contact__panel brix-brick">
+      <div class="brix-load" data-load aria-hidden="true">
+        <p class="brix-load__text" data-load-text>Name, email and message load the bike.</p>
+        <div class="brix-load__run">
+          <?php foreach (['name', 'email', 'message'] as $field): ?><span class="brix-load__slot" data-load-slot="<?= $field ?>"><?= sprite('parcel') ?></span><?php endforeach; ?>
+          <span class="brix-load__bike"><?= sprite('courier') ?></span>
+        </div>
+      </div>
       <?php if ($sent): ?>
         <div class="brix-alert brix-alert--ok" role="status" tabindex="-1"><?= icon('check') ?> Thanks! Your message is with the BRIX COD team. We will reply by email.</div>
       <?php endif; ?>
@@ -65,9 +77,9 @@ $email = setting('contact_email');
             <select class="brix-select" id="c-plan" name="plan_key">
               <option value="">Not sure yet</option>
               <?php foreach ($plans as $p):
-                  $fee = rtrim(rtrim(number_format($p['transaction_fee_percent'], 2, '.', ''), '0'), '.');
+                  $fee = $p['transaction_fee_percent'] === null ? '' : ' · ' . rtrim(rtrim(number_format($p['transaction_fee_percent'], 2, '.', ''), '0'), '.') . '% transaction fee';
                   $price = $p['is_free'] ? 'Free' : money($p['monthly_price']) . '/mo';
-              ?><option value="<?= e($p['plan_key']) ?>"<?= ($values['plan_key'] ?? '') === $p['plan_key'] ? ' selected' : '' ?>><?= e($p['name']) ?> · <?= e($price) ?> · <?= e($fee) ?>% transaction fee</option><?php endforeach; ?>
+              ?><option value="<?= e($p['plan_key']) ?>"<?= ($values['plan_key'] ?? '') === $p['plan_key'] ? ' selected' : '' ?>><?= e($p['name']) ?> · <?= e($price . $fee) ?></option><?php endforeach; ?>
             </select>
           </div>
         </div>

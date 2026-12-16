@@ -6,14 +6,11 @@ $fields = [
     ['rto', 'Estimated RTO (returned parcels)', 0, 60, 0.5, 20, '%'],
 ];
 ?>
-<section class="brix-section brix-calc-sec" id="calculator" aria-labelledby="brix-calc-title">
+<section class="brix-section brix-calc-sec brix-on-black" id="calculator" aria-labelledby="brix-calc-title">
   <div class="brix-container">
     <div class="brix-section-head brix-section-head--split">
-      <div data-reveal>
-        <p class="brix-eyebrow"><b>06</b> COD calculator</p>
-        <h2 class="brix-h2" id="brix-calc-title">What could fake orders and RTO be <span class="brix-grad">costing you?</span></h2>
-      </div>
-      <p class="brix-lead" data-reveal>Enter your own numbers. Results update as you type. They are illustrative estimates from your inputs, not a promise of savings and not BRIX COD performance data.</p>
+      <h2 class="brix-h2" id="brix-calc-title" data-reveal>What could fake orders and RTO be costing you?</h2>
+      <p class="brix-lead" data-reveal>Enter your own numbers and watch the wall. Each brick is 1% of your orders. Results are illustrative estimates from your inputs, not a promise of savings and not BRIX COD performance data.</p>
     </div>
 
     <div class="brix-calc" data-calc data-reveal>
@@ -41,20 +38,17 @@ $fields = [
       </form>
 
       <div class="brix-calc__results">
-        <p class="brix-calc__badge"><?= icon('sparkles') ?> Illustrative estimate · per month</p>
+        <div class="brix-calc__wall" data-calc-wall aria-hidden="true"><?= str_repeat('<i></i>', 100) ?></div>
+        <ul class="brix-calc__legend">
+          <li><i class="brix-calc__dot"></i>Other orders <b data-out="okpct">72%</b></li>
+          <li><i class="brix-calc__dot is-rto"></i>RTO <b data-out="rtopct">20%</b></li>
+          <li><i class="brix-calc__dot is-fake"></i>Fake <b data-out="fakepct">8%</b></li>
+        </ul>
         <div class="brix-calc__outs" aria-live="polite">
+          <div class="brix-calc__out brix-calc__out--big"><small>Estimated revenue at risk, per month</small><b data-out="risk">₹3,36,000</b><span data-out="year">≈ ₹40,32,000 a year at these numbers</span></div>
           <div class="brix-calc__out"><small>Estimated fake orders</small><b data-out="fake">80</b></div>
           <div class="brix-calc__out"><small>Potentially affected orders</small><b data-out="affected">280</b></div>
-          <div class="brix-calc__out brix-calc__out--big"><small>Estimated revenue at risk</small><b data-out="risk">₹3,36,000</b><span data-out="year">≈ ₹40,32,000 a year at these numbers</span></div>
         </div>
-        <div class="brix-calc__bar" aria-hidden="true">
-          <i class="brix-calc__seg brix-calc__seg--ok" data-seg="ok"></i><i class="brix-calc__seg brix-calc__seg--rto" data-seg="rto"></i><i class="brix-calc__seg brix-calc__seg--fake" data-seg="fake"></i>
-        </div>
-        <ul class="brix-calc__legend">
-          <li><i class="brix-calc__dot brix-calc__dot--ok"></i>Other orders <b data-out="okpct">72%</b></li>
-          <li><i class="brix-calc__dot brix-calc__dot--rto"></i>RTO <b data-out="rtopct">20%</b></li>
-          <li><i class="brix-calc__dot brix-calc__dot--fake"></i>Fake <b data-out="fakepct">8%</b></li>
-        </ul>
         <p class="brix-calc__plan">Every plan includes unlimited COD orders. <a href="/pricing">Compare plan prices and fees</a>.</p>
         <details class="brix-calc__how">
           <summary>How these numbers are calculated</summary>

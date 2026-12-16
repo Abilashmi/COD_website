@@ -1,4 +1,4 @@
-/* BRIX COD: interactive mini product demos (bento grid + features page). Sample data only. */
+/* BRIX COD: interactive mini product demos (inventory + features page). Sample data only. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -123,7 +123,7 @@
       btn.addEventListener('click', () => {
         el.classList.remove('is-sending'); void el.offsetWidth; el.classList.add('is-sending');
         lanes.forEach((l) => { l.classList.remove('is-done'); $('[data-lane-state]', l).textContent = 'sending…'; });
-        lanes.forEach((l, i) => setTimeout(() => { l.classList.add('is-done'); $('[data-lane-state]', l).textContent = '✓ purchase'; }, 900 + i * 150));
+        lanes.forEach((l, i) => setTimeout(() => { l.classList.add('is-done'); $('[data-lane-state]', l).textContent = 'sent'; }, 900 + i * 150));
       });
     },
 
@@ -170,11 +170,4 @@
   };
 
   $$('[data-mini]').forEach((el) => { const fn = init[el.dataset.mini]; if (fn) fn(el); });
-
-  // Pointer glow on bento cards
-  $$('.brix-bento__card').forEach((card) => card.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    card.style.setProperty('--my', `${e.clientY - r.top}px`);
-  }));
 })();

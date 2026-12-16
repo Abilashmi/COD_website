@@ -5,10 +5,8 @@ $shareText = $post['title'];
 $enc = static fn ($s) => rawurlencode((string) $s);
 $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
 ?>
-<div class="brix-read-progress" data-read-progress aria-hidden="true"></div>
 <article class="brix-article" data-article>
-  <header class="brix-article__head">
-    <div class="brix-article__bg" aria-hidden="true"></div>
+  <header class="brix-article__head brix-on-black">
     <div class="brix-container brix-article__headin">
       <nav class="brix-crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Blog</a>
@@ -28,8 +26,8 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
   </header>
 
   <div class="brix-container">
-    <figure class="brix-article__cover">
-      <?= $post['image'] ? picture($post['image'], '', true, '(max-width: 1240px) 100vw, 1240px') : partial('cover', ['seed' => $post['slug'], 'label' => $post['category_name'] ?? '', 'slug' => $post['category_slug'] ?? '']) ?>
+    <figure class="brix-article__cover<?= $post['image'] ? '' : ' brix-article__cover--drawn' ?>">
+      <?= $post['image'] ? picture($post['image'], '', true, '(max-width: 1240px) 100vw, 1240px') : partial('cover', ['seed' => $post['slug'], 'label' => '', 'slug' => $post['category_slug'] ?? '']) ?>
     </figure>
 
     <div class="brix-article__layout<?= $toc ? '' : ' brix-article__layout--notoc' ?>">
@@ -49,11 +47,11 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
 
         <?php if (!empty($post['tags'])): ?>
         <ul class="brix-article__tags" aria-label="Tags">
-          <?php foreach ($post['tags'] as $t): ?><li><a class="brix-chip brix-chip--soft brix-chip--link" href="/blog/tag/<?= e($t['slug']) ?>">#<?= e($t['name']) ?></a></li><?php endforeach; ?>
+          <?php foreach ($post['tags'] as $t): ?><li><a class="brix-chip brix-chip--link" href="/blog/tag/<?= e($t['slug']) ?>">#<?= e($t['name']) ?></a></li><?php endforeach; ?>
         </ul>
         <?php endif; ?>
 
-        <div class="brix-share" aria-label="Share this article">
+        <div class="brix-share" data-read-end aria-label="Share this article">
           <span class="brix-share__label">Share</span>
           <a href="https://twitter.com/intent/tweet?url=<?= $enc($shareUrl) ?>&amp;text=<?= $enc($shareText) ?>" target="_blank" rel="noopener" aria-label="Share on X"><?= icon('x-social') ?></a>
           <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?= $enc($shareUrl) ?>" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><?= icon('linkedin') ?></a>
@@ -62,15 +60,15 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
           <button type="button" data-copy-link="<?= e($shareUrl) ?>"><?= icon('link') ?> <span data-copy-label>Copy link</span></button>
         </div>
 
-        <aside class="brix-article__cta">
+        <aside class="brix-article__cta brix-on-black">
+          <?= sprite('brick') ?>
           <div>
-            <p class="brix-eyebrow brix-eyebrow--light">BRIX COD</p>
             <h2>Make Cash on Delivery easy for your shoppers.</h2>
             <p>A quick COD form, OTP checks for India, and a clear view of every order.</p>
           </div>
           <div class="brix-article__cta-actions">
-            <a class="brix-btn brix-btn--light" href="<?= e(install_url()) ?>"<?= $ext ?>><span>Install Free</span><?= icon('arrow-right', 'brix-btn__arrow') ?></a>
-            <a class="brix-btn brix-btn--outline-light" href="/features"><span>Explore BRIX COD</span></a>
+            <a class="brix-btn" href="<?= e(install_url()) ?>"<?= $ext ?>><span>Install Free</span><?= icon('arrow-right', 'brix-btn__arrow') ?></a>
+            <a class="brix-btn brix-btn--ghost" href="/features"><span>Explore BRIX COD</span></a>
           </div>
         </aside>
       </div>

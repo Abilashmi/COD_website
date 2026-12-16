@@ -54,5 +54,5 @@ $email = setting('contact_email');
       <p>OTP phone verification works for Indian phone numbers only.</p>
     </div>
   </div>
-  <div class="brix-footer__word" aria-hidden="true">BRIX COD</div>
+  <div class="brix-footer__wall" aria-hidden="true"><canvas data-brick-wall width="1230" height="330"></canvas></div>
 </footer>
