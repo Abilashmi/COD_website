@@ -18,6 +18,9 @@ foreach ($paid as $p) {
 }
 $annualLabel = $tenX ? '2 months free' : ($maxPct > 0 ? 'Save up to ' . $maxPct . '%' : '');
 $trial = (int) setting('trial_days', '0');
+$count = count($plans);
+$cols = $count <= 5 ? $count : 4;
+$gap = ($cols - $count % $cols) % $cols; // free places after the last plan
 ?>
 <div class="brix-pricing" data-brix-pricing data-billing="monthly">
   <div class="brix-pricing__controls" data-reveal>
@@ -30,7 +33,7 @@ $trial = (int) setting('trial_days', '0');
     <?php endif; ?>
   </div>
 
-  <div class="brix-plans" data-plans>
+  <div class="brix-plans<?= $count % 2 ? ' is-odd' : '' ?>" style="--cols:<?= $cols ?>">
     <?php foreach ($plans as $i => $p):
         $hasYear = !$p['is_free'] && $p['annual_price'] !== null;
         $fee = $p['transaction_fee_percent'] === null ? null : rtrim(rtrim(number_format($p['transaction_fee_percent'], 2, '.', ''), '0'), '.');
@@ -55,19 +58,19 @@ $trial = (int) setting('trial_days', '0');
         <?php elseif ($hasYear): ?><span data-period="monthly">or <?= e(money($p['annual_price'])) ?> a year</span><span data-period="annual">Save <?= e(money($p['annual_saving'])) ?> a year</span>
         <?php else: ?>Billed monthly<?php endif; ?>
       </p>
-      <p class="brix-plan__orders"><?= icon('package') ?> Unlimited COD orders</p>
       <?php if ($fee !== null): ?><p class="brix-plan__fee"><span>COD transaction fee</span><strong><?= e($fee) ?>%</strong></p><?php endif; ?>
+      <p class="brix-plan__orders"><?= icon('package') ?> Unlimited COD orders</p>
       <ul class="brix-plan__list">
         <li><?= icon('check') ?> Every COD feature</li>
         <li><?= icon('check') ?> OTP for +91 numbers</li>
         <?php if (!$p['is_free'] && $trial > 0): ?><li><?= icon('check') ?> <?= $trial ?>-day free trial</li><?php endif; ?>
       </ul>
-      <a class="brix-btn <?= $p['is_free'] ? 'brix-btn--ghost' : 'brix-btn--primary' ?> brix-plan__cta" href="<?= e(plan_cta_url($p['plan_key'])) ?>"<?= install_is_external() ? ' target="_blank" rel="noopener"' : '' ?>>
+      <a class="brix-btn brix-btn--ghost brix-plan__cta" href="<?= e(plan_cta_url($p['plan_key'])) ?>"<?= install_is_external() ? ' target="_blank" rel="noopener"' : '' ?>>
         <span><?= $p['is_free'] ? 'Install Free' : 'Choose ' . e($p['name']) ?></span><?= icon('arrow-right', 'brix-btn__arrow') ?>
       </a>
     </article>
     <?php endforeach; ?>
-    <aside class="brix-plans-incl" aria-label="Included in every plan">
+    <aside class="brix-plans-incl<?= $gap ? ' brix-plans-incl--cell' : '' ?>" aria-label="Included in every plan">
       <h3>Every plan includes</h3>
       <ul>
         <?php foreach (content('features') as $f): ?><li><?= icon('check') ?> <?= e($f['name']) ?></li><?php endforeach; ?>
@@ -75,5 +78,5 @@ $trial = (int) setting('trial_days', '0');
       <a href="/features">See every feature <?= icon('arrow-right') ?></a>
     </aside>
   </div>
-  <p class="brix-pricing__note"><?= icon('sparkles') ?> <?= e(setting('pricing_note')) ?></p>
+  <p class="brix-pricing__note"><?= icon('tag') ?> <?= e(setting('pricing_note')) ?></p>
 </div>

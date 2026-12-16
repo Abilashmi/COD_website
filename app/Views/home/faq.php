@@ -8,14 +8,7 @@
         <span class="brix-sr">Search questions</span>
         <input type="search" placeholder="Search questions…" data-faq-search="home-faq-list" autocomplete="off">
       </label>
-      <div class="brix-faq-sec__ask">
-        <?= sprite('brick') ?>
-        <div class="brix-bubble">
-          <b>Still have a question?</b>
-          <p>Ask about setup, OTP or plans and we will reply by email.</p>
-          <a class="brix-link" href="/contact">Contact us <?= icon('arrow-right') ?></a>
-        </div>
-      </div>
+      <p class="brix-faq-sec__ask"><b>Still have a question?</b> Ask about setup, OTP or plans and we will reply by email. <a href="/contact">Contact us</a></p>
     </div>
     <div data-reveal>
       <?= partial('faq', ['faqs' => content('faqs'), 'id' => 'home-faq']) ?>

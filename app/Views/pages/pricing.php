@@ -10,13 +10,15 @@ foreach (content('pricing_faqs') as $f) {
     $faqs[] = $f;
 }
 ?>
-<section class="brix-stage brix-on-black">
-  <div class="brix-container brix-stage__in">
+<section class="brix-head brix-on-black">
+  <div class="brix-container brix-head__in">
+    <div class="brix-head__copy">
     <nav class="brix-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Pricing</span></nav>
     <h1 class="brix-h1">Simple plans for every COD order.</h1>
     <p class="brix-lead">Every plan includes all features and unlimited COD orders. Choose a monthly price and transaction fee that works for your store.<?= $trial > 0 ? ' Paid plans come with a ' . $trial . '-day free trial.' : '' ?></p>
+    </div>
+    <div class="brix-head__art" aria-hidden="true"><?= art('cash') ?></div>
   </div>
-  <?= partial('scene', ['scene' => 'pricing']) ?>
 </section>
 
 <section class="brix-section brix-section--tight brix-pricing-page">
@@ -28,7 +30,6 @@ foreach (content('pricing_faqs') as $f) {
 <section class="brix-section brix-section--tight brix-compare" aria-labelledby="brix-compare-title">
   <div class="brix-container">
     <h2 class="brix-h2 brix-compare__title" id="brix-compare-title" data-reveal>Compare plans</h2>
-    <div class="brix-brick" data-reveal>
     <div class="brix-table-wrap" tabindex="0" role="region" aria-label="Plan comparison table">
       <table class="brix-table">
         <thead>
@@ -47,11 +48,10 @@ foreach (content('pricing_faqs') as $f) {
           <tr><th scope="row">Free trial</th><?php foreach ($plans as $p): ?><td><?= $p['is_free'] ? '—' : $trial . ' days' ?></td><?php endforeach; ?></tr>
           <?php endif; ?>
           <?php foreach (content('features') as $f): ?>
-          <tr><th scope="row"><?= e($f['name']) ?></th><?php foreach ($plans as $p): ?><td><span class="brix-yes" role="img" aria-label="Included"><?= sprite('tick') ?></span></td><?php endforeach; ?></tr>
+          <tr><th scope="row"><?= e($f['name']) ?></th><?php foreach ($plans as $p): ?><td><span class="brix-yes" role="img" aria-label="Included"><?= icon('check') ?></span></td><?php endforeach; ?></tr>
           <?php endforeach; ?>
         </tbody>
       </table>
-    </div>
     </div>
   </div>
 </section>
@@ -59,7 +59,7 @@ foreach (content('pricing_faqs') as $f) {
 <?php if ($faqs): ?>
 <section class="brix-section brix-section--tight brix-pfaq" aria-labelledby="brix-pfaq-title">
   <div class="brix-container brix-narrow">
-    <div class="brix-section-head brix-section-head--center" data-reveal>
+    <div class="brix-section-head" data-reveal>
       <h2 class="brix-h2" id="brix-pfaq-title">Pricing questions</h2>
     </div>
     <?= partial('faq', ['faqs' => $faqs, 'id' => 'pricing-faq']) ?>

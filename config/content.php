@@ -15,10 +15,16 @@ return [
         'fine'     => 'OTP phone check is available for Indian phone numbers only.',
     ],
 
-    'ticker' => [
-        'COD popup form', 'OTP for +91 numbers', 'COD fee or discount', 'PIN code shipping rules',
-        'Prepaid discount', 'Pay Online or COD cards', 'GA4 and Meta Pixel events', 'Order status by webhook',
-        'Per-phone and per-IP limits', 'Phone numbers stored hashed', 'Delivery dates and time slots', 'Buy it now replacement',
+    /* The only services BRIX COD connects to. Do not add one it does not support. */
+    'works_with' => ['Shopify', 'GA4', 'Meta Pixel', 'Shiprocket prepaid codes'],
+
+    /* One sample order, start to finish. Drives the moving scene at the top of the homepage. */
+    'journey' => [
+        ['title' => 'Shopper picks COD', 'body' => 'One quick popup on your product page. No long checkout.'],
+        ['title' => 'OTP checks the number', 'body' => 'A one-time SMS code for Indian (+91) numbers.'],
+        ['title' => 'Order is placed', 'body' => 'Created in Shopify as Cash on Delivery.'],
+        ['title' => 'Parcel goes out', 'body' => 'The order status updates by webhook.'],
+        ['title' => 'Cash is collected', 'body' => 'You see the delivered order in your dashboard.'],
     ],
 
     'what' => [
@@ -41,9 +47,9 @@ return [
             'But COD also has risks. Fake numbers, wrong addresses and refused parcels (RTO) cost you shipping both ways.',
         ],
         'cards' => [
-            ['title' => 'Make COD easy', 'body' => 'A short popup form, right on the product page or cart. No long checkout.', 'icon' => 'zap', 'sprite' => 'popup'],
-            ['title' => 'Check the phone number first', 'body' => "In India, an OTP is sent to the shopper's phone. The order is placed only after they enter it.", 'icon' => 'shield', 'sprite' => 'otp'],
-            ['title' => 'Nudge shoppers to pay online', 'body' => 'Show a prepaid discount, so more shoppers pay before delivery.', 'icon' => 'percent', 'sprite' => 'coin'],
+            ['title' => 'Make COD easy', 'body' => 'A short popup form, right on the product page or cart. No long checkout.', 'icon' => 'zap'],
+            ['title' => 'Check the phone number first', 'body' => "In India, an OTP is sent to the shopper's phone. The order is placed only after they enter it.", 'icon' => 'shield'],
+            ['title' => 'Nudge shoppers to pay online', 'body' => 'Show a prepaid discount, so more shoppers pay before delivery.', 'icon' => 'percent'],
         ],
     ],
 
@@ -55,91 +61,98 @@ return [
             ['title' => 'High RTO risk', 'body' => 'Refused parcels (RTO) cost you shipping both ways.'],
             ['title' => 'Complicated checkout', 'body' => 'Shoppers who just want to pay on delivery still face the full checkout.'],
         ],
-        /* The battle. Same order as 'traditional': character, powers that beat it (the first is the main one), hint. */
-        'foes'   => [
-            ['sprite' => 'ghost', 'beats' => [0, 1], 'hint' => 'Something has to spot repeat orders.'],
-            ['sprite' => 'phone', 'beats' => [1], 'hint' => 'The number needs a check before the order is placed.'],
-            ['sprite' => 'pin', 'beats' => [2, 4], 'hint' => 'The shopper should look over the address before ordering.'],
-            ['sprite' => 'returned', 'beats' => [3, 1], 'hint' => 'Give shoppers a reason to pay before delivery.'],
-            ['sprite' => 'paperwork', 'beats' => [4], 'hint' => 'The form needs to be a lot shorter.'],
+        /* Same order as 'traditional': what BRIX COD does about each one. */
+        'answers' => [
+            ['title' => 'Order limits', 'body' => 'Per-phone and per-IP limits stop repeat orders.'],
+            ['title' => 'OTP check', 'body' => 'In India, the order is placed only after the shopper enters the OTP.'],
+            ['title' => 'Order review', 'body' => 'Shoppers check their address and order before they place it.'],
+            ['title' => 'Prepaid discount', 'body' => 'Show a prepaid discount, so more shoppers pay before delivery.'],
+            ['title' => 'One quick popup', 'body' => 'Phone, address and order review in one short form. No long checkout.'],
         ],
-        'powers' => [
-            ['title' => 'Order limits', 'body' => 'Per-phone and per-IP limits stop repeat orders.', 'sprite' => 'shield'],
-            ['title' => 'OTP check', 'body' => 'In India, the order is placed only after the shopper enters the OTP.', 'sprite' => 'otp'],
-            ['title' => 'Order review', 'body' => 'Shoppers check their address and order before they place it.', 'sprite' => 'house'],
-            ['title' => 'Prepaid discount', 'body' => 'Show a prepaid discount, so more shoppers pay before delivery.', 'sprite' => 'coin'],
-            ['title' => 'One quick popup', 'body' => 'Phone, address and order review in one short form. No long checkout.', 'sprite' => 'popup'],
-        ],
+    ],
+
+    /* How the homepage groups the 12 features: the order they matter in, for one COD order. */
+    'feature_groups' => [
+        'Take the order'    => ['popup', 'buttons', 'paycards', 'products'],
+        'Check it is real'  => ['otp', 'protection'],
+        'Price and ship it' => ['fees', 'prepaid', 'shipping'],
+        'Track it'          => ['status', 'dashboard', 'analytics'],
     ],
 
     /* The 12 features, in the original order. `desc` is verbatim. */
     'features' => [
         'popup' => [
-            'sprite' => 'popup', 'name' => 'COD Popup Form', 'icon' => 'cursor',
+            'name' => 'COD Popup Form', 'icon' => 'cursor',
             'desc' => 'Phone, address and order review in one quick popup. The order is created in Shopify as Cash on Delivery.',
             'points' => ['Phone, address and order review in one popup', 'Order created in Shopify as Cash on Delivery', 'No long checkout for shoppers'],
         ],
         'otp' => [
-            'sprite' => 'otp', 'name' => 'OTP Phone Verification', 'icon' => 'shield', 'chip' => 'India (+91) only',
+            'name' => 'OTP Phone Verification', 'icon' => 'shield', 'chip' => 'India (+91) only',
             'desc' => 'A one-time SMS code confirms the number before the order is placed.',
             'points' => ['One-time code sent by SMS', 'Order placed only after the code is entered', 'Works for Indian phone numbers only'],
         ],
         'buttons' => [
-            'sprite' => 'press', 'name' => 'COD Buttons Everywhere', 'icon' => 'layers',
+            'name' => 'COD Buttons Everywhere', 'icon' => 'layers',
             'desc' => 'Product pages, combo pages, cart drawer and theme drawer. Each with its own look. Replace "Buy it now" if you like.',
             'points' => ['Product pages and combo pages', 'Cart drawer and theme drawer', 'Each placement with its own look', 'Optional "Buy it now" replacement'],
         ],
         'fees' => [
-            'sprite' => 'tag', 'name' => 'COD Fee and Discounts', 'icon' => 'tag',
+            'name' => 'COD Fee and Discounts', 'icon' => 'tag',
             'desc' => 'Fixed or percentage COD fee, cart discounts, and coupon codes with a cap.',
             'points' => ['Fixed or percentage COD fee', 'Cart discounts', 'Coupon codes with a cap'],
         ],
         'shipping' => [
-            'sprite' => 'courier', 'name' => 'Dynamic Shipping', 'icon' => 'truck',
+            'name' => 'Dynamic Shipping', 'icon' => 'truck',
             'desc' => 'Zones, PIN code rules, weight or value rates, delivery dates and time slots.',
             'points' => ['Shipping zones', 'PIN code rules', 'Weight or order value rates', 'Delivery dates and time slots'],
         ],
         'products' => [
-            'sprite' => 'shirt', 'name' => 'Pick COD Products', 'icon' => 'package', 'alias' => 'Product-level COD controls',
+            'name' => 'Pick COD Products', 'icon' => 'package', 'alias' => 'Product-level COD controls',
             'desc' => 'Choose which products show COD. Allow COD on Shopify Unlisted products too.',
             'points' => ['Choose which products show COD', 'Hide COD on the rest', 'Allow COD on Shopify Unlisted products'],
         ],
         'paycards' => [
-            'sprite' => 'card', 'name' => 'Pay Online or COD Cards', 'icon' => 'card',
+            'name' => 'Pay Online or COD Cards', 'icon' => 'card',
             'desc' => 'Two clear cards on the product page, with your prepaid discount on Pay Online.',
             'points' => ['Two clear cards on the product page', 'Your prepaid discount shown on Pay Online'],
         ],
         'prepaid' => [
-            'sprite' => 'coin', 'name' => 'Prepaid Discount', 'icon' => 'percent',
+            'name' => 'Prepaid Discount', 'icon' => 'percent',
             'desc' => 'Percentage off for paying online. Shopify Function or show-only mode. Shiprocket prepaid code support.',
             'points' => ['Percentage off for paying online, with a maximum cap', 'Shopify Function or show-only mode', 'Shiprocket prepaid code support'],
         ],
         'analytics' => [
-            'sprite' => 'signal', 'name' => 'GA4 and Meta Tracking', 'icon' => 'activity',
+            'name' => 'GA4 and Meta Tracking', 'icon' => 'activity',
             'desc' => 'Send COD orders to GA4 and Meta Pixel from the browser and the server.',
             'points' => ['COD order events to GA4', 'COD order events to Meta Pixel', 'Sent from the browser and the server'],
         ],
         'status' => [
-            'sprite' => 'parcel', 'name' => 'Order Status Tracking', 'icon' => 'route',
+            'name' => 'Order Status Tracking', 'icon' => 'route',
             'desc' => 'Shipped, delivered, RTO, cancelled and refunded, updated by webhook.',
             'points' => ['Shipped and delivered', 'RTO, cancelled and refunded', 'Updated by webhook'],
         ],
         'dashboard' => [
-            'sprite' => 'chart', 'name' => 'COD Dashboard', 'icon' => 'chart',
+            'name' => 'COD Dashboard', 'icon' => 'chart',
             'desc' => "Orders, a chart, a shipping card and a date filter in your shop's time zone.",
             'points' => ['COD orders and a chart', 'A shipping card', "Date filter in your shop's time zone"],
         ],
         'protection' => [
-            'sprite' => 'shield', 'name' => 'Fake Order Protection', 'icon' => 'lock',
+            'name' => 'Fake Order Protection', 'icon' => 'lock',
             'desc' => 'OTP limits, per-phone and per-IP limits. Phone numbers stored hashed.',
             'points' => ['OTP limits', 'Per-phone and per-IP limits', 'Phone numbers stored hashed, not as plain text'],
         ],
     ],
 
+    /* 'kit' lists what to switch on first. Every name must be in 'setup' below. */
     'who' => [
-        ['title' => 'Indian D2C brands', 'body' => 'Fashion, beauty, food and home brands where most orders are COD. Use OTP to cut fake orders.', 'icon' => 'store', 'tag' => 'OTP on', 'sprite' => 'shirt', 'kit' => ['OTP phone check', 'Fake order protection', 'Prepaid discount']],
-        ['title' => 'Stores selling outside India', 'body' => 'Offer a simple COD form with fees and shipping rules. OTP is not used outside India.', 'icon' => 'globe', 'tag' => 'No OTP', 'sprite' => 'globe', 'kit' => ['COD popup form', 'COD fee', 'Shipping rules']],
-        ['title' => 'Stores with combo pages', 'body' => "Add COD buttons on product pages, combo pages, the cart drawer and your theme's drawer.", 'icon' => 'layers', 'tag' => 'Every placement', 'sprite' => 'stack', 'kit' => ['Product pages', 'Combo pages', 'Cart drawer', 'Theme drawer']],
+        ['title' => 'Indian D2C brands', 'body' => 'Fashion, beauty, food and home brands where most orders are COD. Use OTP to cut fake orders.', 'icon' => 'store', 'kit' => ['COD popup form', 'OTP phone check', 'Fake order protection', 'Prepaid discount']],
+        ['title' => 'Stores selling outside India', 'body' => 'Offer a simple COD form with fees and shipping rules. OTP is not used outside India.', 'icon' => 'globe', 'kit' => ['COD popup form', 'COD fee', 'Shipping rules']],
+        ['title' => 'Stores with combo pages', 'body' => "Add COD buttons on product pages, combo pages, the cart drawer and your theme's drawer.", 'icon' => 'layers', 'kit' => ['COD popup form', 'Button on product pages', 'Button on combo pages', 'Button in the cart drawer', 'Button in the theme drawer']],
+    ],
+    'setup' => [
+        'COD form and checks' => ['COD popup form', 'OTP phone check', 'Fake order protection'],
+        'Fees and shipping'   => ['COD fee', 'Prepaid discount', 'Shipping rules'],
+        'COD buttons'         => ['Button on product pages', 'Button on combo pages', 'Button in the cart drawer', 'Button in the theme drawer'],
     ],
 
     'steps' => [
@@ -169,21 +182,6 @@ return [
         ['q' => 'How does the transaction fee work?', 'a' => 'Each plan has a transaction fee rate shown on this page. The Free plan has the highest rate, and the Scale plan has no transaction fee.'],
         ['q' => 'Can I pay yearly?', 'a' => 'Yes. Paid plans can be billed monthly or yearly. The yearly price is shown on each plan.', 'needs' => 'annual'],
         ['q' => 'Is there a free plan?', 'a' => 'Yes. The Free plan includes every COD feature and unlimited COD orders.'],
-    ],
-
-    /* Site-wide game: levels and quests. Progress lives in the visitor's browser only. */
-    'quest' => [
-        'levels' => [['COD Beginner', 0], ['Order Protector', 150], ['Conversion Optimizer', 400], ['COD Growth Master', 750]],
-        // [id, label, link, how many, XP each, or the most you can earn]
-        'list' => [
-            ['wave', 'Clear a wave of fake orders', '/#play', 1, 60],
-            ['foe', 'Beat the five COD problems', '/#problem', 5, 20],
-            ['item', 'Collect all 12 features', '/#product', 12, 10],
-            ['mission', 'Finish the five missions', '/#challenge', 5, 123],
-            ['stop', 'Drive to all three stops', '/#how', 3, 20],
-            ['calc', 'Run your own numbers', '/#calculator', 1, 40],
-            ['read', 'Read a guide to the end', '/blog', 1, 40],
-        ],
     ],
 
     'cta' => [

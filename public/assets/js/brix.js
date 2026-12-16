@@ -8,28 +8,11 @@
   window.BRIX = window.BRIX || {};
   BRIX.reduceMotion = reduceMotion;
 
-  /* ------------------------------------------------ header + progress */
+  /* --------------------------------------------------------- header */
   const header = $('[data-brix-header]');
-  const progress = $('[data-brix-progress]');
-  const article = $('[data-article]');
-  let lastY = window.scrollY;
   let ticking = false;
-  let parked;
   const onScroll = () => {
-    const y = window.scrollY;
-    if (header) header.classList.toggle('is-scrolled', y > 8 || document.body.classList.contains('brix-menu-open'));
-    if (progress) {
-      // On an article the bike reaches the end when the article does, not the footer.
-      const h = article ? article.offsetTop + article.offsetHeight - window.innerHeight : document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.setProperty('--p', h > 0 ? Math.min(1, y / h).toFixed(4) : 0);
-      if (y !== lastY) {
-        progress.classList.add('is-riding');
-        progress.classList.toggle('is-back', y < lastY);
-        clearTimeout(parked);
-        parked = setTimeout(() => progress.classList.remove('is-riding'), 180);
-      }
-    }
-    lastY = y;
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8 || document.body.classList.contains('brix-menu-open'));
     ticking = false;
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -67,6 +50,23 @@
   }
 
   /* --------------------------------------------------------- reveal */
+  // Measured by position: a block that is still clipped never counts as visible to IntersectionObserver.
+  let waiting = [];
+  let revealing = false;
+  const reveal = () => {
+    revealing = false;
+    const line = window.innerHeight * 0.92;
+    waiting = waiting.filter((el) => {
+      if (!el.isConnected) return false;
+      if (!el.getClientRects().length || el.getBoundingClientRect().top > line) return true;
+      el.classList.add('is-in');
+      return false;
+    });
+  };
+  const queueReveal = () => { if (waiting.length && !revealing) { revealing = true; requestAnimationFrame(reveal); } };
+  window.addEventListener('scroll', queueReveal, { passive: true });
+  window.addEventListener('resize', queueReveal);
+  window.addEventListener('load', queueReveal);
   BRIX.observeReveal = (root = document) => {
     const els = $$('[data-reveal]:not(.is-in)', root);
     // Stagger siblings that reveal together.
@@ -78,13 +78,17 @@
       if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', `${Math.min(i, 6) * 0.07}s`);
       groups.set(p, i + 1);
     });
-    if (reduceMotion || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach((el) => io.observe(el));
+    if (reduceMotion) { els.forEach((el) => el.classList.add('is-in')); return; }
+    waiting.push(...els);
+    reveal();
   };
   BRIX.observeReveal();
+
+  /* ------------------------------------------------ closing section */
+  $$('[data-cta]').forEach((cta) => {
+    if (reduceMotion || !('IntersectionObserver' in window)) { cta.classList.add('is-open'); return; }
+    new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { io.disconnect(); cta.classList.add('is-open'); } }, { threshold: 0.45 }).observe(cta);
+  });
 
   /* -------------------------------------------------------- counters */
   const fmt = (n, d) => n.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });

@@ -12,7 +12,7 @@ $email = setting('contact_email');
   <div class="brix-container">
     <div class="brix-footer__top">
       <div class="brix-footer__brand">
-        <a class="brix-logo brix-logo--light" href="/" aria-label="BRIX COD home">
+        <a class="brix-logo" href="/" aria-label="BRIX COD home">
           <?= brand_mark('brix-logo__mark') ?>
           <span class="brix-logo__word">BRIX <b>COD</b></span>
         </a>
@@ -31,7 +31,7 @@ $email = setting('contact_email');
           <a href="/features">Features</a>
           <a href="/#how">How It Works</a>
           <a href="/pricing">Pricing</a>
-          <a href="/#challenge">COD Growth Challenge</a>
+          <a href="/#challenge">Try a COD Order</a>
           <a href="/#calculator">COD Calculator</a>
         </div>
         <div>
@@ -54,5 +54,5 @@ $email = setting('contact_email');
       <p>OTP phone verification works for Indian phone numbers only.</p>
     </div>
   </div>
-  <div class="brix-footer__wall" aria-hidden="true"><canvas data-brick-wall width="1230" height="330"></canvas></div>
+  <?= barcode('BRIX COD. Make every COD order count.', '', 110) ?>
 </footer>

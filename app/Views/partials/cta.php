@@ -5,10 +5,9 @@ $c = content('cta');
 $hasFree = (bool) array_filter(Plan::all(), static fn ($p) => $p['is_free']);
 $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
 ?>
-<section class="brix-cta" aria-labelledby="brix-cta-title">
-  <div class="brix-container">
+<section class="brix-cta brix-on-black" aria-labelledby="brix-cta-title" data-cta>
+  <div class="brix-container brix-cta__inner">
     <div class="brix-cta__copy" data-reveal>
-      <?= sprite('brick', 'brix-cta__hero') ?>
       <h2 class="brix-h2 brix-cta__title" id="brix-cta-title"><?= e($c['title']) ?></h2>
       <p class="brix-cta__body"><?= e($c['body']) ?></p>
       <div class="brix-cta__actions">
@@ -21,6 +20,9 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
         <?php if ($hasFree): ?><li><?= icon('check') ?> Free plan available</li><?php endif; ?>
       </ul>
     </div>
+    <div class="brix-cta__art" aria-hidden="true">
+      <?= partial('parcel') ?>
+      <?= art('door') ?>
+    </div>
   </div>
-  <div class="brix-road" aria-hidden="true"><span class="brix-road__rider"><?= sprite('courier') ?></span></div>
 </section>

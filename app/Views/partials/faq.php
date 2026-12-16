@@ -7,7 +7,6 @@ $id = $id ?? 'faq';
   <div class="brix-faq__item<?= $i === 0 ? ' is-open' : '' ?>" data-faq-item>
     <h3 class="brix-faq__q">
       <button type="button" id="<?= e($id) ?>-q<?= $i ?>" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>" aria-controls="<?= e($id) ?>-a<?= $i ?>">
-        <span class="brix-faq__num"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
         <span class="brix-faq__text"><?= e($f['q']) ?></span>
         <span class="brix-faq__icon" aria-hidden="true"></span>
       </button>

@@ -2,8 +2,9 @@
 /** @var ?array $featured  @var array $result  @var array $categories  @var ?array $category  @var ?array $tag  @var string $q  @var string $base */
 $title = $category ? $category['name'] : ($tag ? 'Tagged “' . $tag['name'] . '”' : ($q !== '' ? 'Results for “' . $q . '”' : 'Latest articles'));
 ?>
-<section class="brix-stage brix-on-black">
-  <div class="brix-container brix-stage__in">
+<section class="brix-head brix-on-black">
+  <div class="brix-container brix-head__in">
+    <div class="brix-head__copy">
       <nav class="brix-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><?php if ($category || $tag): ?><a href="/blog">Blog</a><span aria-hidden="true">/</span><span aria-current="page"><?= e($category['name'] ?? $tag['name']) ?></span><?php else: ?><span aria-current="page">Blog</span><?php endif; ?></nav>
       <h1 class="brix-h1"><?php if ($category): ?><?= e($category['name']) ?><?php elseif ($tag): ?>#<?= e($tag['name']) ?><?php else: ?>Cash on Delivery, explained.<?php endif; ?></h1>
       <p class="brix-lead"><?= e($category['description'] ?? 'Guides on Cash on Delivery for Shopify: OTP checks, COD fees, prepaid discounts, shipping rules and order tracking.') ?></p>
@@ -13,8 +14,9 @@ $title = $category ? $category['name'] : ($tag ? 'Tagged “' . $tag['name'] . '
       <input id="blog-q" type="search" name="q" value="<?= e($q) ?>" placeholder="Search articles…" autocomplete="off" data-blog-search>
       <button type="submit" class="brix-search__go">Search</button>
     </form>
+    </div>
+    <div class="brix-head__art" aria-hidden="true"><?= art('papers') ?></div>
   </div>
-  <?= partial('scene', ['scene' => 'blog']) ?>
 </section>
 
 <section class="brix-section brix-section--tight brix-blog" data-blog-listing data-base="<?= e($base) ?>">
@@ -29,7 +31,7 @@ $title = $category ? $category['name'] : ($tag ? 'Tagged “' . $tag['name'] . '
     <?php endif; ?>
 
     <?php if ($featured): ?>
-    <article class="brix-feature-post brix-brick" data-blog-featured data-reveal>
+    <article class="brix-feature-post" data-blog-featured data-reveal>
       <a class="brix-feature-post__media" href="<?= e($featured['url']) ?>" tabindex="-1" aria-hidden="true">
         <?= $featured['image'] ? picture($featured['image'], '', true, '(max-width: 900px) 100vw, 700px') : partial('cover', ['seed' => $featured['slug'], 'label' => '', 'slug' => $featured['category_slug'] ?? '']) ?>
       </a>
@@ -55,7 +57,6 @@ $title = $category ? $category['name'] : ($tag ? 'Tagged “' . $tag['name'] . '
       <?php foreach ($result['items'] as $i => $post): ?><?= partial('post-card', ['post' => $post, 'index' => $i]) ?><?php endforeach; ?>
     </div>
     <div class="brix-empty" data-listing-empty<?= $result['total'] > 0 ? ' hidden' : '' ?>>
-      <?= sprite('ghost') ?>
       <h3 class="brix-h3">No articles found</h3>
       <p>Try another word, or browse all articles.</p>
       <a class="brix-btn brix-btn--ghost" href="/blog"><span>All articles</span></a>

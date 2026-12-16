@@ -1,0 +1,154 @@
+/* BRIX COD: the small working demo of each feature (partials/mini.php, minis.js).
+   Used on the homepage and on /features. Always drawn on white. */
+
+.brix-mini { --fg: #000; --bg: #fff; width: min(100%, 440px); padding: 22px; background: #fff; color: #000; border: var(--line) solid #000; border-radius: 18px; font-size: 16px; line-height: 1.4; }
+.brix-mini__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 18px; border: var(--line) solid #000; border-radius: 10px; background: #000; color: #fff; font-weight: 600; white-space: nowrap; transition: transform .35s var(--ease); }
+.brix-mini__btn:hover { background: #fff; color: #000; }
+.brix-mini__btn:active { transform: scale(.97); }
+.brix-mini__btn--sm { width: auto; min-height: 42px; font-size: 15px; }
+.brix-mini__btn--ghost { background: #fff; color: #000; }
+.brix-mini__btn--ghost:hover { background: #000; color: #fff; }
+.brix-mini__note { margin-top: 14px; display: flex; gap: 7px; align-items: center; font-size: 15px; }
+.brix-mini .brix-seg { margin-bottom: 12px; }
+
+/* popup */
+.brix-mini-popup { padding: 0; overflow: hidden; }
+.brix-mini-popup__bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: #000; color: #fff; font-weight: 650; }
+.brix-mini-popup__dots { display: flex; gap: 6px; }
+.brix-mini-popup__dots i { width: 10px; height: 10px; border: 1.5px solid #fff; border-radius: 50%; }
+.brix-mini-popup__dots i.is-on { background: #fff; }
+.brix-mini-popup__views { display: grid; min-height: 176px; padding: 20px 20px 4px; overflow: hidden; }
+.brix-mini-popup__view { grid-area: 1 / 1; display: grid; gap: 10px; align-content: start; visibility: hidden; transform: translateX(70px); clip-path: inset(0 0 0 100%); }
+.brix-mini-popup__view.is-active { visibility: visible; transform: none; clip-path: inset(0); transition: transform .6s var(--ease), clip-path .6s var(--ease); }
+.brix-mini-popup__view .brix-ui-sum { padding: 4px 0; }
+.brix-mini-popup__view .brix-ui-sum--total { padding-top: 12px; }
+.brix-mini-popup__done { justify-items: center; align-content: center; text-align: center; gap: 6px; }
+.brix-mini-popup__done b { margin-top: 6px; font-size: 20px; }
+.brix-mini-popup .brix-mini__btn { width: calc(100% - 40px); margin: 14px 20px 20px; }
+
+/* otp */
+.brix-mini-otp__label { font-weight: 600; }
+.brix-mini-otp__boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0 16px; }
+.brix-mini-otp__box { width: 100%; height: 58px; padding: 0; border: var(--line) solid #000; border-radius: 9px; background: #fff; text-align: center; font-size: 25px; font-weight: 700; }
+.brix-mini-otp__box:focus-visible { outline: 3px solid #000; outline-offset: 1px; }
+.is-ok .brix-mini-otp__box { background: #000; color: #fff; }
+.brix-mini-otp__status { display: grid; }
+.brix-mini-otp__status span { grid-area: 1 / 1; display: flex; gap: 9px; align-items: center; }
+.brix-mini-otp__ok { visibility: hidden; font-weight: 650; clip-path: inset(0 100% 0 0); }
+.is-ok .brix-mini-otp__ok { visibility: visible; clip-path: inset(0); transition: clip-path .7s var(--ease); }
+.is-ok .brix-mini-otp__wait { visibility: hidden; }
+
+/* button placement */
+.brix-mini-place__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.brix-mini-place__chips button { min-height: 38px; padding: 0 12px; border: var(--line) solid #000; border-radius: 8px; font-size: 15px; font-weight: 550; }
+.brix-mini-place__chips button[aria-checked="true"] { background: #000; color: #fff; }
+.brix-mini-place__frame { position: relative; height: 190px; margin: 16px 0 14px; border: var(--line) solid #000; border-radius: 12px; overflow: hidden; }
+.brix-mini-place__page { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 16px; }
+.brix-sk { display: block; height: 10px; border-radius: 3px; background: #000; }
+.brix-sk--s { width: 55%; }
+.brix-sk--img { height: 156px; border-radius: 8px; }
+.brix-mini-place__copy { display: grid; gap: 10px; align-content: start; }
+.brix-mini-place__btn { display: none; align-items: center; justify-content: center; min-height: 42px; padding: 0 12px; margin-top: 10px; border: var(--line) solid #000; border-radius: 8px; background: #fff; font-size: 15px; font-weight: 650; text-align: center; }
+[data-at="product"] .brix-mini-place__btn--product, [data-at="combo"] .brix-mini-place__btn--combo { display: flex; animation: brix-place .55s var(--ease) both; }
+.brix-mini-place__btn--drawer { display: flex; }
+.brix-mini-place__drawer { position: absolute; inset: 0 0 0 42%; display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; background: #fff; border-left: var(--line) solid #000; transform: translateX(102%); transition: transform .65s var(--ease); }
+.brix-mini-place__drawer .brix-mini-place__btn { margin-top: auto; }
+[data-at="cart"] .brix-mini-place__drawer, [data-at="theme"] .brix-mini-place__drawer { transform: none; }
+[data-at="theme"] .brix-mini-place__drawer { background: #000; }
+[data-at="theme"] .brix-mini-place__drawer .brix-sk { background: #fff; }
+.is-replace .brix-mini-place__btn { background: #000; color: #fff; }
+.is-replace[data-at="theme"] .brix-mini-place__btn--drawer { background: #fff; color: #000; outline: 2px solid #fff; outline-offset: 2px; }
+.brix-switch-row { display: flex; gap: 12px; align-items: center; font-weight: 550; cursor: pointer; }
+@keyframes brix-place { from { clip-path: inset(0 100% 0 0); transform: translateX(-12px); } to { clip-path: inset(-2px); transform: none; } }
+
+/* shipping */
+.brix-mini-ship__label { font-weight: 600; }
+.brix-mini-ship__row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 10px 0 16px; }
+.brix-mini-ship__row .brix-mini__btn { min-height: 50px; }
+.brix-mini-ship__out > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: var(--line) solid #000; }
+.brix-mini-ship__out.is-flash b { animation: brix-place .6s var(--ease) both; }
+.brix-mini-ship__slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+.brix-mini-ship__slots button { min-height: 42px; border: var(--line) solid #000; border-radius: 8px; text-align: center; font-weight: 600; font-size: 15px; }
+.brix-mini-ship__slots button[aria-checked="true"] { background: #000; color: #fff; }
+
+/* products */
+.brix-mini-prods { padding-block: 8px; }
+.brix-mini-prods__row { display: flex; align-items: center; gap: 12px; min-height: 62px; cursor: pointer; }
+.brix-mini-prods__row + .brix-mini-prods__row { border-top: var(--line) solid #000; }
+.brix-mini-prods__thumb { width: 36px; height: 36px; flex: none; border: var(--line) solid #000; border-radius: 8px; }
+.brix-mini-prods__thumb--0 { background: #000; }
+.brix-mini-prods__thumb--1 { background: linear-gradient(#000, #000) 0 0 / 100% 50% no-repeat; }
+.brix-mini-prods__thumb--2 { background: linear-gradient(#000, #000) 50% 50% / 100% 8px no-repeat; }
+.brix-mini-prods__thumb--3 { background: linear-gradient(90deg, #000 50%, #fff 50%); }
+.brix-mini-prods__name { flex: 1; font-weight: 600; }
+.brix-mini-prods__name em { display: block; font-style: normal; font-weight: 400; font-size: 14.5px; }
+.brix-mini-prods__state { font-size: 15px; white-space: nowrap; }
+
+/* pay cards */
+.brix-mini-pay { display: grid; gap: 12px; }
+.brix-mini-pay__card { display: grid; grid-template-columns: auto 1fr auto; gap: 0 14px; align-items: center; padding: 18px; border: var(--line) solid #000; border-radius: 12px; }
+.brix-mini-pay__radio { grid-row: span 2; width: 22px; height: 22px; border: 2px solid currentColor; border-radius: 50%; }
+.brix-mini-pay__card[aria-checked="true"] { background: #000; color: #fff; }
+.brix-mini-pay__card[aria-checked="true"] .brix-mini-pay__radio { border-width: 7px; }
+.brix-mini-pay__card b { font-size: 18px; }
+.brix-mini-pay__card small { grid-column: 2; }
+.brix-mini-pay__card em { grid-column: 3; grid-row: 1 / span 2; padding: 5px 10px; border-radius: 6px; border: var(--line) solid currentColor; font-style: normal; font-size: 15px; font-weight: 650; }
+
+/* prepaid */
+.brix-mini-prepaid__top { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
+.brix-mini-prepaid__top output { font-size: 38px; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+.brix-mini-prepaid .brix-range { margin: 10px 0; }
+.brix-mini-prepaid__modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.brix-mini-prepaid__modes span { padding: 5px 10px; border: var(--line) solid #000; border-radius: 6px; font-size: 14.5px; font-weight: 550; }
+.brix-mini-prepaid__modes .is-on { background: #000; color: #fff; }
+
+/* analytics */
+.brix-mini-events__src { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.brix-mini-events__order { display: flex; gap: 9px; align-items: center; font-weight: 600; }
+.brix-mini-events__lanes { margin-top: 16px; }
+.brix-mini-events__lane { display: grid; grid-template-columns: 96px 1fr 72px; gap: 12px; align-items: center; min-height: 54px; border-top: var(--line) solid #000; }
+.brix-mini-events__pulse { position: relative; height: 2px; background: repeating-linear-gradient(90deg, #000 0 4px, #fff 4px 10px); }
+.brix-mini-events__pulse::after { content: ''; position: absolute; left: 0; top: -6px; width: 14px; height: 14px; border-radius: 3px; background: #000; }
+.is-sending .brix-mini-events__pulse::after { animation: brix-send .9s var(--ease-io) both; }
+.is-sending .brix-mini-events__lane + .brix-mini-events__lane .brix-mini-events__pulse::after { animation-delay: .15s; }
+@keyframes brix-send { to { left: calc(100% - 14px); } }
+.brix-mini-events__lane small { text-align: right; }
+.brix-mini-events__lane.is-done small { font-weight: 700; }
+
+/* status */
+.brix-mini-status__order { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; }
+.brix-mini-status__order .brix-pill { font-size: 15px; transition: transform .35s var(--ease); }
+.is-bump .brix-mini-status__order .brix-pill { transform: scale(1.14); }
+.brix-mini-status__track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 22px 0; }
+.brix-mini-status__track li { position: relative; height: 10px; border: var(--line) solid #000; border-radius: 5px; overflow: hidden; }
+.brix-mini-status__track li::after { content: ''; position: absolute; inset: 0; background: #000; transform: scaleX(0); transform-origin: 0 0; transition: transform .55s var(--ease); }
+.brix-mini-status__track li.is-on::after { transform: none; }
+
+/* dashboard */
+.brix-mini-dash__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brix-mini-dash__head .brix-seg { margin: 0; }
+.brix-mini-dash__body { display: grid; grid-template-columns: 1fr 108px; gap: 22px; margin-top: 18px; }
+.brix-mini-dash__chart { display: flex; align-items: flex-end; gap: 8px; height: 150px; border-bottom: 2px solid #000; }
+.brix-mini-dash__chart i { flex: 1; height: var(--h); background: #000; border-radius: 4px 4px 0 0; transition: height .8s var(--ease); }
+.brix-mini-dash__side { display: grid; gap: 12px; align-content: center; }
+.brix-mini-dash__kpi small { display: block; }
+.brix-mini-dash__kpi b { font-size: 29px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+
+/* protection */
+.brix-mini-guard__rules { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; font-weight: 550; }
+.brix-mini-guard__rules span { display: flex; gap: 7px; align-items: center; }
+.brix-mini-guard__log { min-height: 158px; margin: 16px 0; padding-top: 4px; border-top: var(--line) solid #000; }
+.brix-mini-guard__hint { padding-top: 12px; }
+.brix-mini-guard__entry { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: center; min-height: 50px; border-bottom: var(--line) solid #000; font-size: 15px; animation: brix-place .55s var(--ease) both; }
+.brix-mini-guard__entry.is-blocked > :first-child { text-decoration: line-through; text-decoration-thickness: 2px; }
+.brix-mini-guard__foot { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.brix-mini-guard__foot code { font: 600 14.5px/1.3 var(--font); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 480px) {
+  .brix-mini { padding: 16px; }
+  .brix-mini-popup { padding: 0; }
+  .brix-mini-otp__boxes { gap: 5px; }
+  .brix-mini-otp__box { height: 50px; font-size: 21px; }
+  .brix-mini-dash__body { grid-template-columns: 1fr 84px; gap: 14px; }
+  .brix-mini-events__lane { grid-template-columns: 88px 1fr 66px; }
+}

@@ -18,16 +18,18 @@ $ogImage = abs_url($ogImage ?: '/assets/img/og-default.png');
 $noindex = !empty($seo['noindex']) || config('env') !== 'production';
 
 $styles = ['css/brix.css'];
-$scripts = ['js/brix.js', 'js/quest.js'];
+$scripts = ['js/brix.js'];
 if ($page === 'home') {
-    $styles[] = 'css/home.css';
-    array_push($scripts, 'js/breaker.js', 'js/minis.js', 'js/home.js', 'js/challenge.js');
+    array_push($styles, 'css/home.css', 'css/minis.css');
+    array_push($scripts, 'vendor/gsap/gsap.min.js', 'js/stage.js', 'js/minis.js', 'js/home.js', 'js/demo.js');
 } else {
     $styles[] = 'css/pages.css';
     if ($page === 'features') {
+        $styles[] = 'css/minis.css';
         $scripts[] = 'js/minis.js';
+    } elseif ($page === 'contact') {
+        $scripts[] = 'js/contact.js';
     }
-    $scripts[] = 'js/pages.js';
 }
 $nonce = e(csp_nonce());
 ?><!doctype html>
@@ -57,10 +59,9 @@ $nonce = e(csp_nonce());
 <?php if (!empty($seo['modified'])): ?><meta property="article:modified_time" content="<?= e(iso_date($seo['modified'])) ?>">
 <?php endif; ?>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&family=Sora:wght@800&display=swap">
 <?php foreach ($styles as $s): ?><link rel="stylesheet" href="<?= asset($s) ?>">
 <?php endforeach; ?>
 <?= Schema::tag(Schema::organization()) ?>

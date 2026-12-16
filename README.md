@@ -5,8 +5,9 @@ interactive homepage, features and pricing pages, a blog and case studies served
 from MySQL, and an admin panel for all of it.
 
 PHP 8.2, MySQL/MariaDB and vanilla JavaScript. No framework, no Composer, no build
-step, no JavaScript libraries. These are the same conventions as the other
-BRIX PHP projects.
+step. The only JavaScript library is GSAP, stored in the project and loaded on the
+homepage for the hero animation. These are the same conventions as the other BRIX PHP
+projects.
 
 ---
 
@@ -90,11 +91,12 @@ For nginx, route every request that isn't a real file to `public/index.php`, and
 ```
 public/                 web root
   index.php             front controller
-  assets/css/           brix.css (design system, shared), home.css, pages.css, admin.css
-  assets/js/            brix.js (global), quest.js (XP, levels, sounds, footer wall), minis.js (feature
-                        demos), breaker.js + home.js + challenge.js (homepage), pages.js (inner
-                        pages), admin.js
-  assets/fonts/         Jersey 10 (pixel display font, OFL) and the matching rupee sign
+  assets/css/           brix.css (design system, shared), home.css, minis.css (feature demos),
+                        pages.css (inner pages), admin.css
+  assets/js/            brix.js (global), stage.js (hero animation), home.js (homepage sections),
+                        demo.js (the sample COD order), minis.js (feature demos), contact.js,
+                        admin.js
+  assets/vendor/gsap/   GSAP, used by stage.js only
   uploads/              media library files, no script execution
 app/
   Core/                 Router, View, DB (PDO), Session, Csrf, Auth, RateLimit, Config
@@ -106,8 +108,8 @@ app/
 config/
   app.php, env.php      settings from .env
   routes.php            every URL
-  content.php           marketing copy (features, FAQs, steps…), product facts verbatim, quest list
-  sprites.php           the pixel art, drawn as rows of characters; use it with sprite('name')
+  content.php           marketing copy (features, FAQs, steps…), product facts verbatim
+  art.php               the line illustrations (parcel, door, banknote…); use one with art('name')
 database/
   schema.sql            tables, keys, indexes
   seed.php              sample content
@@ -120,9 +122,9 @@ router.php              routing for PHP's built-in server
 
 | URL | What |
 | --- | --- |
-| `/` | Homepage, in this order: hero with the Fake Order Breaker game, conveyor belt, COD problems battle, 12-feature inventory with demos, store picker, how-it-works road map, COD Growth Challenge, COD calculator, pricing, customer stories, FAQ, final CTA |
-| `/features` | Every feature with its working demo; trying one collects it |
-| `/pricing` | Plan finder, monthly/yearly toggle, comparison table, pricing FAQ |
+| `/` | Homepage, in this order: hero that follows one COD order from phone to doorstep, what BRIX COD is, COD problems and answers, the 12 features with demos, who it is for with a suggested setup, how it works, a sample COD order to place, COD calculator, pricing, customer stories, FAQ, final CTA |
+| `/features` | Every feature with its working demo and the questions about it |
+| `/pricing` | Plans with a monthly/yearly toggle, comparison table, pricing FAQ |
 | `/contact` | Enquiry form (AJAX, with a no-JS fallback) |
 | `/blog`, `/blog/category/{slug}`, `/blog/tag/{slug}`, `/blog?q=` | Listing, filters and search |
 | `/blog/{slug}` | Article with table of contents, share links, related posts |
@@ -196,11 +198,15 @@ and email, plus 20 per IP across all emails. Sessions end after 2 hours idle.
 
 ## Design rules
 
-- Only `#000` and `#fff` on the public site. No greys, gradients that blend, soft shadows
-  or see-through layers.
-- Everything is a brick: square corners, 3px lines, two studs on top, a solid base.
-  `.brix-brick` gives a block this look; `.brix-on-black` swaps ink and paper inside it.
-- Things drop, hop and land. They don't fade.
+- The brand is black and white. Only `#000` and `#fff` on the public site: no greys, no
+  blended gradients, soft shadows, blur or see-through layers.
+- It is a product website for store owners, not a game: no scores, levels or missions.
+- Illustrations show real Cash on Delivery things: the parcel and its label, the delivery
+  stamp, the door, the banknote, the barcode. They live in `config/art.php`.
+- One typeface, Archivo, for everything. Sora is used only in the logo.
+- Thin 1.5px lines and 8, 12 or 24px corners. `.brix-on-black` and `.brix-on-white` swap
+  the two colours inside a block.
+- Content slides or wipes into place. It never fades, because a fade passes through grey.
 
 ## 7. SEO and performance
 
@@ -213,8 +219,9 @@ and email, plus 20 per IP across all emails. Sessions end after 2 hours idle.
 - **Performance:**
   - Images are lazy-loaded with width and height set, with WebP when GD is available.
   - Asset URLs carry a version, so `.htaccess` can cache them for a year.
-  - No JavaScript libraries. Scroll reveals use IntersectionObserver.
-- **Accessibility:** `prefers-reduced-motion` turns off autoplay, marquees and motion.
+  - GSAP loads on the homepage only. Everything else is plain CSS and JavaScript.
+- **Accessibility:** `prefers-reduced-motion` turns off autoplay and motion, and the hero
+  has a Pause button.
   Tabs, accordions and toggles are keyboard-accessible ARIA widgets.
 
 ## 8. Content rules
@@ -222,27 +229,17 @@ and email, plus 20 per IP across all emails. Sessions end after 2 hours idle.
 - Product facts come word for word from the original BRIX COD page (`preview 1.html`):
   features, the "what / why / who" sections, the three steps and all 12 FAQs.
   Headlines the redesign brief asked for are marked in `config/content.php`.
-- The demos (inventory, feature pages, the Growth Challenge) use
+- The demos (homepage features, feature page, the sample COD order) use
   **sample data** and are labelled as such. The calculator states that its numbers are
   illustrative estimates built from the visitor's own inputs.
 - No customer stories, logos, ratings or performance numbers are invented. Case-study
   metrics publish only when an admin marks them verified.
 
-## 9. COD Growth Challenge
+## 9. The sample COD order
 
-- Five missions:
-  - OTP verification
-  - Spotting suspicious orders
-  - Setting a prepaid discount
-  - Matching shipping rules
-  - Completing a checkout
-- Scoring:
-  - XP with penalties for mistakes and an accuracy score.
-  - 4 levels: COD Beginner (0 XP), Order Protector (150), Conversion Optimizer (330)
-    and COD Growth Master (520).
-  - 7 badges, missions that unlock in order, and a summary with confetti at the end.
-- Progress is saved in the browser's `localStorage` under `brixCodChallenge.v1`, and XP
-  and levels for the whole site under `brixQuest.v1`. No
-  personal data is collected and nothing is sent to the server.
-- The logic is in `public/assets/js/home.js`. The mission screens are `<template>`
-  blocks in `app/Views/home/challenge.php`.
+- On the homepage (`/#challenge`), visitors place a COD order as the shopper and see what
+  the store gets at each step: phone, OTP, address and shipping rule, payment, then the
+  order moving from placed to shipped to delivered.
+- "Outside India" skips the OTP step, because OTP works for Indian (+91) numbers only.
+- Nothing is sent or saved. The code is in `public/assets/js/demo.js`, the markup in
+  `app/Views/home/demo.php`.

@@ -1,4 +1,4 @@
-/* BRIX COD: interactive mini product demos (inventory + features page). Sample data only. */
+/* BRIX COD: the small working demo of each feature (homepage and /features). Sample data only. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);

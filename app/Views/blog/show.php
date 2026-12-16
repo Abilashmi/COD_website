@@ -61,7 +61,6 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
         </div>
 
         <aside class="brix-article__cta brix-on-black">
-          <?= sprite('brick') ?>
           <div>
             <h2>Make Cash on Delivery easy for your shoppers.</h2>
             <p>A quick COD form, OTP checks for India, and a clear view of every order.</p>

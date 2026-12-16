@@ -6,10 +6,10 @@
   </div>
   <div>
     <p class="brix-stories-empty__caption">What every story includes</p>
-    <ol class="brix-slots">
-      <?php foreach (['Customer introduction', 'Business challenge', 'Problems with the old COD process', 'BRIX COD implementation', 'Verified results', 'Customer testimonial'] as $i => $part): ?>
-      <li><b><?= $i + 1 ?></b><?= e($part) ?></li>
+    <ul>
+      <?php foreach (['Customer introduction', 'Business challenge', 'Problems with the old COD process', 'BRIX COD implementation', 'Verified results', 'Customer testimonial'] as $part): ?>
+      <li><?= icon('check') ?> <?= e($part) ?></li>
       <?php endforeach; ?>
-    </ol>
+    </ul>
   </div>
 </div>

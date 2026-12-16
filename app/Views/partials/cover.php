@@ -1,26 +1,25 @@
 <?php
 /**
- * Drawn cover for posts and stories without an image: a pixel character on a brick wall.
- * @var string $seed  the slug: picks black or white, and the character when it names one
- * @var string $label category or industry
- * @var string $slug  category slug: picks the character otherwise
+ * Drawn cover for posts and stories without an image: one illustration for the
+ * topic, black or white, with a barcode made from the slug so no two match.
+ * @var string $seed  the slug
+ * @var string $slug  category slug, when there is one
  */
-$v = abs(crc32((string) $seed)) % 4;
 $has = static fn (string $word) => str_contains((string) $seed, $word);
 $art = match (true) {
-    $has('button') => 'press',
+    $has('button') => 'button',
     $has('otp') => 'otp',
-    $has('setup'), $has('set-up') => 'controls',
+    $has('setup'), $has('set-up') => 'store',
     default => null,
 } ?? match ($slug ?? '') {
-    'cod-basics' => 'coin',
-    'fake-order-protection' => 'ghost',
-    'fees-shipping-discounts' => 'courier',
-    'tracking-analytics' => 'chart',
-    default => ($icon ?? '') === 'store' ? 'shop' : 'parcel',
+    'cod-basics' => 'cash',
+    'fake-order-protection' => 'otp',
+    'fees-shipping-discounts' => 'tag',
+    'tracking-analytics' => 'route',
+    default => ($icon ?? '') === 'store' ? 'store' : 'parcel',
 };
 ?>
-<div class="brix-cover brix-cover--v<?= $v ?>" aria-hidden="true">
-  <?= sprite($art, 'brix-cover__art') ?>
-  <?php if (!empty($label)): ?><span class="brix-cover__label"><?= e($label) ?></span><?php endif; ?>
+<div class="brix-cover brix-cover--<?= abs(crc32((string) $seed)) % 2 ? 'dark' : 'light' ?>" aria-hidden="true">
+  <?= art($art) ?>
+  <?= barcode((string) $seed, '', 60) ?>
 </div>

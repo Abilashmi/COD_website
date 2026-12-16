@@ -396,33 +396,32 @@ function brand_mark(string $class = ''): string
         . '</svg>';
 }
 
-/** Rows of pixels for one sprite, or every sprite when no name is given. See config/sprites.php. */
-function sprite_rows(?string $name = null): array
+/**
+ * Two-colour line illustration from config/art.php. It draws in the text colour
+ * of its section (--fg) on the section's background (--bg), so the same parcel
+ * works on black and on white.
+ */
+function art(string $name, string $class = ''): string
 {
     static $all = null;
-    $all ??= require BASE_PATH . '/config/sprites.php';
-    return $name === null ? $all : ($all[$name] ?? []);
+    $all ??= require BASE_PATH . '/config/art.php';
+    if (!isset($all[$name])) {
+        return '';
+    }
+    [$box, $markup] = $all[$name];
+    return '<svg class="brix-art brix-art--' . e($name) . ($class !== '' ? ' ' . e($class) : '') . '" viewBox="' . e($box) . '" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $markup . '</svg>';
 }
 
-/** Pixel art as inline SVG. Decorative: the text next to it carries the meaning. */
-function sprite(string $name, string $class = ''): string
+/** Decorative barcode. The same text always gives the same bars. It does not scan to anything. */
+function barcode(string $seed, string $class = '', int $bars = 44): string
 {
-    static $cache = [];
-    if (!isset($cache[$name])) {
-        $rows = sprite_rows($name);
-        $paths = ['#' => '', 'o' => ''];
-        foreach ($rows as $y => $row) {
-            preg_match_all('/#+|o+/', $row, $runs, PREG_OFFSET_CAPTURE);
-            foreach ($runs[0] as [$run, $x]) {
-                $w = strlen($run);
-                $paths[$run[0]] .= "M{$x} {$y}h{$w}v1h-{$w}z";
-            }
-        }
-        $cache[$name] = [strlen($rows[0] ?? ''), count($rows), $paths];
+    $h = md5($seed) . md5(strrev($seed)) . md5($seed . $seed);
+    $x = 0;
+    $path = '';
+    for ($i = 0; $i < $bars; $i++) {
+        $w = 1 + (hexdec($h[$i % 96]) % 4);
+        $path .= "M{$x} 0h{$w}v10h-{$w}z";
+        $x += $w + 1 + (hexdec($h[($i * 7 + 3) % 96]) % 3);
     }
-    [$w, $h, $paths] = $cache[$name];
-    return '<svg class="brix-sprite brix-sprite--' . e($name) . ($class !== '' ? ' ' . e($class) : '') . '" viewBox="0 0 ' . $w . ' ' . $h . '" shape-rendering="crispEdges" aria-hidden="true" focusable="false">'
-        . '<path fill="currentColor" d="' . $paths['#'] . '"/>'
-        . ($paths['o'] !== '' ? '<path class="brix-sprite__paper" d="' . $paths['o'] . '"/>' : '')
-        . '</svg>';
+    return '<svg class="brix-barcode' . ($class !== '' ? ' ' . e($class) : '') . '" viewBox="0 0 ' . $x . ' 10" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="' . $path . '"/></svg>';
 }

@@ -12,7 +12,6 @@ $impl = trim(strip_tags((string) ($story['solution'] ?? '') . ($story['implement
 if ($impl) $chapters['implementation'] = 'BRIX COD implementation';
 if (!empty($story['metrics']) || trim(strip_tags((string) ($story['results'] ?? ''))) !== '') $chapters['results'] = 'Results and metrics';
 if (trim((string) ($story['testimonial_quote'] ?? '')) !== '') $chapters['testimonial'] = 'Customer testimonial';
-$num = 0;
 $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
 ?>
 <article class="brix-case">
@@ -39,23 +38,21 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
     <aside class="brix-case__nav" aria-label="Story chapters">
       <p>The story</p>
       <ol data-toc>
-        <?php $i = 0; foreach ($chapters as $id => $label): $i++; ?><li><a href="#ch-<?= e($id) ?>"><span><?= $i ?></span><?= e($label) ?></a></li><?php endforeach; ?>
-        <li><a href="#ch-cta"><span><?= $i + 1 ?></span>Try BRIX COD</a></li>
+        <?php foreach ($chapters as $id => $label): ?><li><a href="#ch-<?= e($id) ?>"><?= e($label) ?></a></li><?php endforeach; ?>
+        <li><a href="#ch-cta">Try BRIX COD</a></li>
       </ol>
     </aside>
 
     <div class="brix-case__main">
-      <?php foreach (['introduction', 'challenge', 'existing_problems'] as $k): if (!isset($chapters[$k])) continue; $num++; ?>
+      <?php foreach (['introduction', 'challenge', 'existing_problems'] as $k): if (!isset($chapters[$k])) continue; ?>
       <section class="brix-chapter" id="ch-<?= $k ?>" data-reveal>
-        <p class="brix-chapter__num"><?= $num ?></p>
         <h2 class="brix-chapter__title"><?= e($chapters[$k]) ?></h2>
         <div class="brix-prose"><?= $story[$k] /* sanitised on save */ ?></div>
       </section>
       <?php endforeach; ?>
 
-      <?php if (isset($chapters['implementation'])): $num++; ?>
+      <?php if (isset($chapters['implementation'])): ?>
       <section class="brix-chapter" id="ch-implementation" data-reveal>
-        <p class="brix-chapter__num"><?= $num ?></p>
         <h2 class="brix-chapter__title">BRIX COD implementation</h2>
         <?php if (trim(strip_tags((string) $story['solution'])) !== ''): ?><div class="brix-prose"><?= $story['solution'] ?></div><?php endif; ?>
         <?php if (trim(strip_tags((string) $story['implementation'])) !== ''): ?><div class="brix-prose"><?= $story['implementation'] ?></div><?php endif; ?>
@@ -63,16 +60,15 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
         <p class="brix-chapter__sub">Features used</p>
         <ul class="brix-case__features">
           <?php foreach ($story['features'] as $fk): if (!isset($features[$fk])) continue; ?>
-          <li><a href="/features#feature-<?= e($fk) ?>"><?= sprite($features[$fk]['sprite']) ?><?= e($features[$fk]['name']) ?></a></li>
+          <li><a href="/features#feature-<?= e($fk) ?>"><?= icon($features[$fk]['icon']) ?><?= e($features[$fk]['name']) ?></a></li>
           <?php endforeach; ?>
         </ul>
         <?php endif; ?>
       </section>
       <?php endif; ?>
 
-      <?php if (isset($chapters['results'])): $num++; ?>
+      <?php if (isset($chapters['results'])): ?>
       <section class="brix-chapter" id="ch-results" data-reveal>
-        <p class="brix-chapter__num"><?= $num ?></p>
         <h2 class="brix-chapter__title">Results and metrics</h2>
         <?php if (!empty($story['metrics'])): ?>
         <dl class="brix-metrics">
@@ -92,9 +88,8 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
       </section>
       <?php endif; ?>
 
-      <?php if (isset($chapters['testimonial'])): $num++; ?>
+      <?php if (isset($chapters['testimonial'])): ?>
       <section class="brix-chapter brix-chapter--quote" id="ch-testimonial" data-reveal>
-        <p class="brix-chapter__num"><?= $num ?></p>
         <figure class="brix-quote">
           <?= icon('quote', 'brix-quote__mark') ?>
           <blockquote><p><?= e($story['testimonial_quote']) ?></p></blockquote>
@@ -104,7 +99,6 @@ $ext = install_is_external() ? ' target="_blank" rel="noopener"' : '';
       <?php endif; ?>
 
       <section class="brix-article__cta brix-on-black" id="ch-cta">
-        <?= sprite('shop') ?>
         <div>
           <h2>Run COD like <?= e($story['brand_name']) ?>.</h2>
           <p>A quick COD form, OTP checks for India, fees, shipping rules and a clear view of every order.</p>
