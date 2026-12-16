@@ -40,7 +40,7 @@ $nonce = e(csp_nonce());
 <link rel="canonical" href="<?= e($canonical) ?>">
 <?php if ($noindex): ?><meta name="robots" content="noindex, nofollow">
 <?php endif; ?>
-<meta name="theme-color" content="#140B2D">
+<meta name="theme-color" content="#000000">
 <meta property="og:site_name" content="<?= e($siteName) ?>">
 <meta property="og:type" content="<?= e($seo['type'] ?? 'website') ?>">
 <meta property="og:title" content="<?= e($seo['title'] ?? $siteName) ?>">

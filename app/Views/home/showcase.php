@@ -49,7 +49,7 @@ $keys = array_keys($tabs);
           <div class="brix-tour__panel is-active" role="tabpanel" id="tour-panel-popup" aria-labelledby="tour-tab-popup" data-panel="popup">
             <div class="brix-tp-popup">
               <div class="brix-tp-popup__page" aria-hidden="true">
-                <div class="brix-tp-popup__img"><svg viewBox="0 0 120 120"><path d="M38 22 52 15q8 9 16 0l14 7 18 18-10 12-6-6v58H36V46l-6 6-10-12z" fill="#A78BFA"/><path d="M52 15q8 20 16 0" fill="none" stroke="#fff" stroke-width="2.4"/></svg></div>
+                <div class="brix-tp-popup__img"><svg viewBox="0 0 120 120"><path d="M38 22 52 15q8 9 16 0l14 7 18 18-10 12-6-6v58H36V46l-6 6-10-12z" fill="#000"/><path d="M52 15q8 20 16 0" fill="none" stroke="#fff" stroke-width="2.4"/></svg></div>
                 <i class="brix-sk"></i><i class="brix-sk brix-sk--s"></i>
                 <span class="brix-tp-popup__price">₹1,299</span>
                 <span class="brix-tp-popup__buy">Buy with COD</span>

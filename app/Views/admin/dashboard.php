@@ -42,7 +42,6 @@ foreach ($counts as $i => $c) {
     $points[] = [round($x, 1), round($y, 1)];
 }
 $line = implode(' ', array_map(static fn ($p) => $p[0] . ',' . $p[1], $points));
-$area = $points ? 'M' . $points[0][0] . ',' . ($h - $pad) . ' L' . str_replace(' ', ' L', $line) . ' L' . end($points)[0] . ',' . ($h - $pad) . ' Z' : '';
 $last = $points ? end($points) : [0, 0];
 
 $entityLabel = [
@@ -155,15 +154,8 @@ $entityLink = static function (array $a): ?string {
         </header>
         <div class="brix-a-spark">
             <svg viewBox="0 0 <?= $w ?> <?= $h ?>" preserveAspectRatio="none" role="img" aria-label="Content changes per day over the last 14 days: <?= e(implode(', ', $counts)) ?>">
-                <defs>
-                    <linearGradient id="brix-a-spark-fill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#8B5CF6" stop-opacity=".28"/>
-                        <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
-                    </linearGradient>
-                </defs>
-                <line x1="<?= $pad ?>" y1="<?= $h - $pad ?>" x2="<?= $w - $pad ?>" y2="<?= $h - $pad ?>" stroke="#EDE9FE" stroke-width="1"/>
-                <?php if ($area !== ''): ?><path d="<?= e($area) ?>" fill="url(#brix-a-spark-fill)"/><?php endif; ?>
-                <polyline points="<?= e($line) ?>" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                <line x1="<?= $pad ?>" y1="<?= $h - $pad ?>" x2="<?= $w - $pad ?>" y2="<?= $h - $pad ?>" stroke="#000" stroke-width="1"/>
+                <polyline points="<?= e($line) ?>" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
             </svg>
             <span class="brix-a-spark__dot" style="left: <?= round($last[0] / $w * 100, 2) ?>%; top: <?= round($last[1] / $h * 100, 2) ?>%"></span>
             <div class="brix-a-spark__axis"><span><?= e(format_date($perDay[0]['date'] ?? null, 'j M')) ?></span><span>Today</span></div>

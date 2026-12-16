@@ -618,7 +618,7 @@
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = rect.width * dpr; canvas.height = rect.height * dpr; ctx.scale(dpr, dpr);
-    const colors = ['#7C3AED', '#A78BFA', '#F0ABFC', '#FBBF24', '#4ADE80', '#ffffff'];
+    const colors = ['#ffffff'];
     const parts = Array.from({ length: 150 }, () => ({
       x: rect.width / 2 + (Math.random() - 0.5) * 120, y: rect.height * 0.35,
       vx: (Math.random() - 0.5) * 12, vy: -Math.random() * 12 - 4, r: Math.random() * 6 + 4,

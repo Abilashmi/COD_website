@@ -35,7 +35,7 @@ $words = [['Turn', false], ['Cash', true], ['on', true], ['Delivery', true], ['I
       <div class="brix-sim" data-sim role="group" aria-label="Interactive COD checkout demo with sample data">
         <div class="brix-sim__product" data-parallax="-18">
           <div class="brix-sim__img" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><defs><linearGradient id="brixKurta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#6D28D9"/></linearGradient></defs><path d="M38 22 52 15q8 9 16 0l14 7 18 18-10 12-6-6v58H36V46l-6 6-10-12z" fill="url(#brixKurta)"/><path d="M52 15q8 20 16 0" fill="none" stroke="#fff" stroke-width="2.4" opacity=".75"/><circle cx="60" cy="40" r="2.2" fill="#fff"/><circle cx="60" cy="50" r="2.2" fill="#fff"/><circle cx="60" cy="60" r="2.2" fill="#fff"/><path d="M36 92h48" stroke="#fff" stroke-width="3" opacity=".35"/></svg>
+            <svg viewBox="0 0 120 120"><path d="M38 22 52 15q8 9 16 0l14 7 18 18-10 12-6-6v58H36V46l-6 6-10-12z" fill="#000"/><path d="M52 15q8 20 16 0" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="60" cy="40" r="2.2" fill="#fff"/><circle cx="60" cy="50" r="2.2" fill="#fff"/><circle cx="60" cy="60" r="2.2" fill="#fff"/><path d="M36 92h48" stroke="#fff" stroke-width="3"/></svg>
           </div>
           <div class="brix-sim__pinfo">
             <small>Handloom cotton kurta</small>
