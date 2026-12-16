@@ -2,10 +2,7 @@
 use App\Models\Plan;
 
 /**
- * Plan finder + plan rail. Prices, limits and yearly options come from
- * pricing_plans (Admin > Pricing). No plan is labelled "popular": the source
- * pricing does not mark one. The finder highlights the plan that fits the
- * visitor's own order volume instead.
+ * Prices and transaction fees come from pricing_plans.
  * @var array $plans
  */
 if (!$plans) {
@@ -21,20 +18,9 @@ foreach ($paid as $p) {
 }
 $annualLabel = $tenX ? '2 months free' : ($maxPct > 0 ? 'Save up to ' . $maxPct . '%' : '');
 $trial = (int) setting('trial_days', '0');
-$steps = [10, 25, 50, 100, 250, 400, 500, 750, 1000, 1500, 2000, 3000, 5000, 7500, 10000, 15000, 25000];
-$startIdx = array_search(500, $steps, true);
-$uid = $uid ?? 'pricing';
 ?>
 <div class="brix-pricing" data-brix-pricing data-billing="monthly">
   <div class="brix-pricing__controls" data-reveal>
-    <div class="brix-finder">
-      <div class="brix-finder__top">
-        <label for="<?= e($uid) ?>-orders">How many COD orders do you get a month?</label>
-        <output for="<?= e($uid) ?>-orders" class="brix-finder__value"><b data-finder-out>500</b> <span>COD orders</span></output>
-      </div>
-      <input id="<?= e($uid) ?>-orders" class="brix-range brix-range--lg" type="range" min="0" max="<?= count($steps) - 1 ?>" step="1" value="<?= (int) $startIdx ?>" data-finder data-steps="<?= e(json_encode($steps)) ?>" aria-describedby="<?= e($uid) ?>-fit">
-      <p class="brix-finder__fit" id="<?= e($uid) ?>-fit" aria-live="polite" data-finder-fit>The <b>Starter</b> plan covers you.</p>
-    </div>
     <?php if ($hasAnnual): ?>
     <div class="brix-billing" role="radiogroup" aria-label="Billing period">
       <button type="button" role="radio" aria-checked="true" data-billing-set="monthly">Monthly</button>
@@ -46,12 +32,10 @@ $uid = $uid ?? 'pricing';
 
   <div class="brix-plans" data-plans>
     <?php foreach ($plans as $i => $p):
-        $limit = $p['order_limit'];
-        $ordersText = $limit === null ? 'No COD order limit' : 'Up to ' . number_format($limit) . ' COD orders a month';
         $hasYear = !$p['is_free'] && $p['annual_price'] !== null;
+        $fee = rtrim(rtrim(number_format($p['transaction_fee_percent'], 2, '.', ''), '0'), '.');
     ?>
-    <article class="brix-plan<?= $p['is_free'] ? ' brix-plan--free' : '' ?>" data-plan data-key="<?= e($p['plan_key']) ?>" data-name="<?= e($p['name']) ?>" data-limit="<?= $limit === null ? '' : (int) $limit ?>" style="--i:<?= $i ?>">
-      <span class="brix-plan__fit" aria-hidden="true"><?= icon('target') ?> Fits your volume</span>
+    <article class="brix-plan<?= $p['is_free'] ? ' brix-plan--free' : '' ?>" style="--i:<?= $i ?>">
       <header class="brix-plan__head">
         <h3 class="brix-plan__name"><?= e($p['name']) ?></h3>
         <?php if ($p['tagline'] !== ''): ?><p class="brix-plan__tag"><?= e($p['tagline']) ?></p><?php endif; ?>
@@ -71,7 +55,8 @@ $uid = $uid ?? 'pricing';
         <?php elseif ($hasYear): ?><span data-period="monthly">or <?= e(money($p['annual_price'])) ?> a year</span><span data-period="annual">Save <?= e(money($p['annual_saving'])) ?> a year</span>
         <?php else: ?>Billed monthly<?php endif; ?>
       </p>
-      <p class="brix-plan__orders"><?= icon('package') ?> <?= e($ordersText) ?></p>
+      <p class="brix-plan__orders"><?= icon('package') ?> Unlimited COD orders</p>
+      <p class="brix-plan__fee"><span>COD transaction fee</span><strong><?= e($fee) ?>%</strong></p>
       <ul class="brix-plan__list">
         <li><?= icon('check') ?> Every COD feature</li>
         <li><?= icon('check') ?> OTP for +91 numbers</li>

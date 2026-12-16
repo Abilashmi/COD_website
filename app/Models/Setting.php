@@ -21,7 +21,7 @@ final class Setting
         'footer_note'              => 'BRIX COD is a Shopify app for Cash on Delivery orders, with OTP phone verification for India.',
         'currency_symbol'          => '$',
         'trial_days'               => '7',
-        'pricing_note'             => 'Every plan has every COD feature. Plans differ only in how many COD orders a month they include. Past the limit, the COD button pauses on the storefront until the 1st of next month.',
+        'pricing_note'             => 'Every plan includes every COD feature and unlimited COD orders. Transaction fee rates vary by plan.',
         'posts_per_page'           => '9',
         'social_x'                 => '',
         'social_linkedin'          => '',

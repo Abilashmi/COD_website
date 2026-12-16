@@ -64,13 +64,17 @@ For nginx, route every request that isn't a real file to `public/index.php`, and
    - Plan buttons open the contact form as an install request for that plan, so leads
      land in Admin › Enquiries.
 2. **Pricing.** Check the plans against your App Store listing.
-   - The seed plans come from the BRIX COD app's plan config (`app/config/plans.js` in
-     brix-cod-app): Free, Lite, Starter, Growth, Pro, Scale and Enterprise, priced by
-     COD orders a month, with yearly billing at 10× monthly and a 7-day trial.
-   - Pricing is not editable in the admin panel. Plans are rows in the `pricing_plans`
-     table; the currency symbol, trial length and pricing note are the `currency_symbol`,
-     `trial_days` and `pricing_note` rows in `site_settings`. Change them in phpMyAdmin
-     or with SQL. The site shows exactly what is saved there.
+   - Plans are Free ($0), Lite ($9), Starter ($29), Growth ($59) and Scale ($99) per
+     month. Every plan includes every feature and unlimited COD orders; transaction
+     fees are 1.25%, 1%, 0.5%, 0.25% and 0%, respectively.
+   - Paid annual prices are 10× monthly (about 2 months free); paid plans retain a
+     7-day trial.
+   - To update an existing database, back it up and run
+     `database/update_pricing.sql` once before deploying the updated PHP. New installs
+     get the same plans from `database/seed.php`. The currency symbol, trial length and
+     pricing note are the `currency_symbol`, `trial_days` and `pricing_note` rows in
+     `site_settings`. There is no plan editor in the admin panel; future plan changes
+     require updating the database.
 3. **Contact email and social links.** Set these in Admin › Settings. Empty social links
    show no icon.
 4. **Sample content.**

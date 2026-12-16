@@ -50,8 +50,8 @@ final class SiteController
             'plans' => $plans,
             'page'  => 'pricing',
             'seo'   => [
-                'title'       => 'Pricing: Plans for Every COD Order Volume',
-                'description' => 'BRIX COD plans start free. Every plan has every COD feature; plans differ by how many COD orders a month they include.',
+                'title'       => 'Pricing: Plans with Unlimited COD Orders',
+                'description' => 'BRIX COD plans start free. Every plan includes every COD feature and unlimited COD orders, with transaction fees that vary by plan.',
                 'canonical'   => '/pricing',
                 'crumbs'      => [['Home', '/'], ['Pricing', '/pricing']],
                 'schema'      => ['software' => $plans],

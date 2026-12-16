@@ -192,8 +192,8 @@ CREATE TABLE IF NOT EXISTS site_settings (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------ pricing_plans
--- Edited in Admin > Pricing. Every plan includes every COD feature; plans
--- differ by how many COD orders a month they include (order_limit NULL = no limit).
+-- Every plan includes every COD feature; plans may have unlimited COD orders
+-- and a plan-specific transaction fee.
 CREATE TABLE IF NOT EXISTS pricing_plans (
   id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
   plan_key        VARCHAR(30)  NOT NULL,
@@ -201,6 +201,7 @@ CREATE TABLE IF NOT EXISTS pricing_plans (
   tagline         VARCHAR(120) NOT NULL DEFAULT '',
   monthly_price   DECIMAL(10,2) NOT NULL DEFAULT 0,
   annual_price    DECIMAL(10,2) NULL,
+  transaction_fee_percent DECIMAL(5,2) NOT NULL DEFAULT 0,
   order_limit     INT UNSIGNED NULL,
   is_active       TINYINT(1) NOT NULL DEFAULT 1,
   sort_order      SMALLINT NOT NULL DEFAULT 0,

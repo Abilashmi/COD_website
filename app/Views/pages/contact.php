@@ -64,7 +64,10 @@ $email = setting('contact_email');
             <label for="c-plan">Plan <small>(optional)</small></label>
             <select class="brix-select" id="c-plan" name="plan_key">
               <option value="">Not sure yet</option>
-              <?php foreach ($plans as $p): ?><option value="<?= e($p['plan_key']) ?>"<?= ($values['plan_key'] ?? '') === $p['plan_key'] ? ' selected' : '' ?>><?= e($p['name']) ?><?= $p['order_limit'] === null ? ' · no order limit' : ' · up to ' . number_format($p['order_limit']) . ' COD orders' ?></option><?php endforeach; ?>
+              <?php foreach ($plans as $p):
+                  $fee = rtrim(rtrim(number_format($p['transaction_fee_percent'], 2, '.', ''), '0'), '.');
+                  $price = $p['is_free'] ? 'Free' : money($p['monthly_price']) . '/mo';
+              ?><option value="<?= e($p['plan_key']) ?>"<?= ($values['plan_key'] ?? '') === $p['plan_key'] ? ' selected' : '' ?>><?= e($p['name']) ?> · <?= e($price) ?> · <?= e($fee) ?>% transaction fee</option><?php endforeach; ?>
             </select>
           </div>
         </div>

@@ -155,12 +155,12 @@ return [
         ['q' => 'Will COD reduce my returns?', 'a' => 'OTP and prepaid discounts can help. Results depend on your products, prices and shoppers.'],
     ],
 
-    /* Pricing questions, from the BRIX COD app's plan page. */
+    /* Pricing page questions. */
     'pricing_faqs' => [
-        ['q' => 'Do paid plans have more features?', 'a' => 'No. Every plan has every COD feature. Plans differ only in how many COD orders a month they include.'],
-        ['q' => 'What happens if I go past my plan\'s limit?', 'a' => 'The COD button pauses on your storefront until the 1st of next month, or until you pick a bigger plan.'],
+        ['q' => 'Do paid plans have more features?', 'a' => 'No. Every plan includes every COD feature and unlimited COD orders. Plans differ by monthly price and transaction fee rate.'],
+        ['q' => 'How does the transaction fee work?', 'a' => 'Each plan has a transaction fee rate shown on this page. The Free plan has the highest rate, and the Scale plan has no transaction fee.'],
         ['q' => 'Can I pay yearly?', 'a' => 'Yes. Paid plans can be billed monthly or yearly. The yearly price is shown on each plan.', 'needs' => 'annual'],
-        ['q' => 'Is there a free plan?', 'a' => 'Yes. The Free plan has every COD feature and includes up to {free_limit} COD orders a month.', 'needs' => 'free'],
+        ['q' => 'Is there a free plan?', 'a' => 'Yes. The Free plan includes every COD feature and unlimited COD orders.'],
     ],
 
     'cta' => [

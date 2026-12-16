@@ -27,19 +27,17 @@ return static function (): array {
 
     /* ---------------------------------------------------------- plans */
     $plans = [
-        // key, name, tagline, monthly, annual, COD orders a month (null = no limit)
-        ['free', 'Free', 'Launch & learn', 0, 0, 50],
-        ['lite', 'Lite', 'Your first sales', 9, 90, 250],
-        ['starter', 'Starter', 'Grow your AOV', 29, 290, 500],
-        ['growth', 'Growth', 'Scaling stores', 59, 590, 2000],
-        ['pro', 'Pro', 'High-volume brands', 79, 790, 5000],
-        ['scale', 'Scale', 'Big catalogues, busy months', 99, 990, 10000],
-        ['enterprise', 'Enterprise', 'No order limit', 199, 1990, null],
+        // key, name, tagline, monthly, annual, transaction fee percent
+        ['free', 'Free', 'Launch & learn', 0, 0, 1.25],
+        ['lite', 'Lite', 'Your first sales', 9, 90, 1.00],
+        ['starter', 'Starter', 'Grow your AOV', 29, 290, 0.50],
+        ['growth', 'Growth', 'Scaling stores', 59, 590, 0.25],
+        ['scale', 'Scale', 'Big catalogues, busy months', 99, 990, 0.00],
     ];
-    foreach ($plans as $i => [$key, $name, $tagline, $monthly, $annual, $limit]) {
+    foreach ($plans as $i => [$key, $name, $tagline, $monthly, $annual, $fee]) {
         $added['Plans'] += DB::exec(
-            'INSERT IGNORE INTO pricing_plans (plan_key, name, tagline, monthly_price, annual_price, order_limit, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)',
-            [$key, $name, $tagline, $monthly, $annual, $limit, $i]
+            'INSERT IGNORE INTO pricing_plans (plan_key, name, tagline, monthly_price, annual_price, transaction_fee_percent, order_limit, sort_order) VALUES (?, ?, ?, ?, ?, ?, NULL, ?)',
+            [$key, $name, $tagline, $monthly, $annual, $fee, $i]
         );
     }
 

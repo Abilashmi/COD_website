@@ -150,33 +150,6 @@
       root.dataset.billing = b.dataset.billingSet;
       $$('[data-billing-set]', root).forEach((x) => x.setAttribute('aria-checked', String(x === b)));
     }));
-    const finder = $('[data-finder]', root);
-    if (!finder) return;
-    const steps = JSON.parse(finder.dataset.steps || '[]');
-    const out = $('[data-finder-out]', root);
-    const fit = $('[data-finder-fit]', root);
-    const plans = $$('[data-plan]', root);
-    const update = (scroll) => {
-      const orders = steps[+finder.value] || 0;
-      out.textContent = orders.toLocaleString('en-IN') + (+finder.value === steps.length - 1 ? '+' : '');
-      let match = null;
-      for (const p of plans) {
-        const lim = p.dataset.limit === '' ? Infinity : +p.dataset.limit;
-        if (orders <= lim) { match = p; break; }
-      }
-      plans.forEach((p) => p.classList.toggle('is-fit', p === match));
-      if (match) {
-        const lim = match.dataset.limit;
-        fit.innerHTML = '';
-        fit.append('The ');
-        const b = document.createElement('b'); b.textContent = match.dataset.name; fit.append(b);
-        fit.append(lim === '' ? ' plan has no COD order limit.' : ` plan covers up to ${(+lim).toLocaleString('en-IN')} COD orders a month.`);
-        if (scroll && window.innerWidth <= 640) match.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-      }
-      BRIX.fillRange(finder);
-    };
-    finder.addEventListener('input', () => update(true));
-    update(false);
   });
 
   /* --------------------------------------------------- contact form */
